@@ -46,6 +46,18 @@ int main()
     assert(bgraInfo.kind == x1e_10bit::kScanBgra8);
     assert(bgraInfo.bpp == 4u);
 
+    // '&b38' (0x26623338): lossless-compressed 2-plane RGB10A8_2P_XR10 ('b3a8' variant).
+    const x1e_10bit::ScanoutFormatInfo lossB3a8Off =
+        x1e_10bit::classifyFormat(x1e_10bit::kFourccLosslessB3A8, false);
+    assert(lossB3a8Off.kind == x1e_10bit::kScanUnsupported);
+
+    const x1e_10bit::ScanoutFormatInfo lossB3a8On =
+        x1e_10bit::classifyFormat(x1e_10bit::kFourccLosslessB3A8, true);
+    assert(lossB3a8On.kind == x1e_10bit::kScanXr10);
+    assert(lossB3a8On.srcFmt == x1e_10bit::kSrcFmtXr30);
+    assert(lossB3a8On.unpack == x1e_10bit::kUnpackBgra);
+    assert(lossB3a8On.bpp == 4u);
+
     printf("test_iomfb_swap_compat: PASS\n");
     return 0;
 }

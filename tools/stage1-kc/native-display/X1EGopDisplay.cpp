@@ -5719,7 +5719,7 @@ uint64_t XnuDisplay::lookupDpuSlotPa(IOSurface *surface)
     const auto *memory = ioSurfaceMemory(surface);
     uint64_t base = ioSurfaceBaseOffset(surface);
     const uint32_t format = ioSurfacePixelFormat(surface);
-    if ((format == 'b3a8' || format == '&BGA') && ioSurfacePlaneCount(surface))
+    if ((format == 'b3a8' || format == '&BGA' || format == '&b38') && ioSurfacePlaneCount(surface))
         base += ioSurfacePlaneOffset(surface, 0);
     for (uint32_t s = 0; s < kDpuSmmuSlots; ++s) {
         if (fDpuSlots[s].surface == surface && !fDpuSlots[s].isUbwc &&
@@ -6911,12 +6911,14 @@ IOReturn XnuDisplay::moveCursor(bool image)
 
 // 8-bit BGRA, 16-bit half-float RGBA, and 'b3a8': two planes, 10-bit extended-range BGR in 32 bits and 8-bit alpha (QuartzCore's
 // four_cc_to_mtl_format: Metal's format 550), what WindowServer draws with a deep framebuffer (CADeviceUseCIF10).
-static constexpr uint32_t kFormatBGRA = 'BGRA', kFormatRGhA = 'RGhA', kFormatB3A8 = 'b3a8', kFormatLosslessBGRA = '&BGA';
+static constexpr uint32_t kFormatBGRA = 'BGRA', kFormatRGhA = 'RGhA', kFormatB3A8 = 'b3a8',
+                          kFormatLosslessBGRA = '&BGA', kFormatLosslessB3A8 = '&b38';
 
 // '&BGA' plane 0 comes in two forms: WindowServer's framebuffers carry plain BGRA rows (bytes per element 4, linear row bytes),
 // while surfaces whose plane is described by the compressed accounting report one 16-line tile row (16 x the 16-pixel-aligned
 // width x 4) as their row bytes. Nothing here compresses, so both hold linear BGRA: the second form's rows are bpr / 16 apart
 // (the Metal driver views them the same way, tools/stage4-native-metal/patch-bga-linear.py).
+// (the Metal driver views them the same way, tools/stage4-native-metal/history/patch-bga-linear.py).
 static constexpr bool losslessValidBpe(uint64_t bpe)
 {
     return bpe == 4u || bpe == 1u || bpe == 1024u;
@@ -7475,6 +7477,12 @@ bool XnuDisplay::captureSurfacePhase1(IOSurface *surface, uint64_t gpuFence, boo
             return false;
         base += ioSurfacePlaneOffset(surface, 0);
         rowBytes = ioSurfacePlaneBytesPerRow(surface, 0);
+        isB3A8 = true;
+    } else if (format == kFormatLosslessB3A8) {
+        if (ioSurfacePlaneCount(surface) < 1 || !losslessValidBpe(ioSurfacePlaneBytesPerElement(surface, 0)))
+            return false;
+        base += ioSurfacePlaneOffset(surface, 0);
+        rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0), width);
         isB3A8 = true;
     }
     if ((format != kFormatBGRA && !isB3A8) || !memory || !width || !height ||
@@ -9497,7 +9505,8 @@ bool XnuDisplay::dpuDirectFlip(IOSurface *surface, bool refresh, const x1e_gpu::
             if (fmt == x1e_10bit::kFourccB3A8 && ioSurfacePlaneCount(surface) >= 1u) {
                 rowBytes = ioSurfacePlaneBytesPerRow(surface, 0u);
                 base = ioSurfaceBaseOffset(surface) + ioSurfacePlaneOffset(surface, 0u);
-            } else if (fmt == kFormatLosslessBGRA && ioSurfacePlaneCount(surface) >= 1u &&
+            } else if ((fmt == kFormatLosslessBGRA || fmt == kFormatLosslessB3A8) &&
+                       ioSurfacePlaneCount(surface) >= 1u &&
                        losslessValidBpe(ioSurfacePlaneBytesPerElement(surface, 0u))) {
                 rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0u), w);
                 base = ioSurfaceBaseOffset(surface) + ioSurfacePlaneOffset(surface, 0u);
@@ -10339,7 +10348,7 @@ bool XnuDisplay::copySurface(IOSurface *surface, bool refresh)
     {
         const uint32_t f = ioSurfacePixelFormat(surface);
         if (!fGpu.ready() && fShadow && fPendingDirtyX0 && fPendingDirtyX1 &&
-            (f == kFormatBGRA || f == kFormatLosslessBGRA || f == kFormatB3A8)) {
+            (f == kFormatBGRA || f == kFormatLosslessBGRA || f == kFormatB3A8 || f == kFormatLosslessB3A8)) {
             if (refresh && surface != fShown)
                 return false;
             return captureSurfacePhase1(surface, 0, refresh, true) && flushDirtyToScanout(false);
@@ -10366,7 +10375,13 @@ bool XnuDisplay::copySurface(IOSurface *surface, bool refresh)
         rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0), width);
         format = kFormatBGRA;
     }
-    if (format == kFormatB3A8) {   // the colour plane; alpha is not shown
+    if (format == kFormatLosslessB3A8) {   // lossless-compressed 'b3a8' colour plane; alpha is not shown
+        if (ioSurfacePlaneCount(surface) < 1 || !losslessValidBpe(ioSurfacePlaneBytesPerElement(surface, 0)))
+            return false;
+        base += ioSurfacePlaneOffset(surface, 0);
+        rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0), width);
+        format = kFormatB3A8;
+    } else if (format == kFormatB3A8) {   // the colour plane; alpha is not shown
         if (ioSurfacePlaneCount(surface) < 1 || ioSurfacePlaneBytesPerElement(surface, 0) != 4)
             return false;
         base += ioSurfacePlaneOffset(surface, 0);

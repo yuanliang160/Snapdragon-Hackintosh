@@ -30,6 +30,7 @@ static constexpr uint32_t kFourccAR30  = 0x41523330u; // 'AR30'
 static constexpr uint32_t kFourccR10B  = 0x52313062u; // 'R10b' (RGB10A2Unorm)
 static constexpr uint32_t kFourccAB30  = 0x41423330u; // 'AB30'
 static constexpr uint32_t kFourccB3A8  = 0x62336138u; // 'b3a8' (2-plane RGB10A8_2P_XR10)
+static constexpr uint32_t kFourccLosslessB3A8 = 0x26623338u; // '&b38' (lossless-compressed 2-plane RGB10A8_2P_XR10)
 static constexpr uint32_t kFourccW30R  = 0x77333072u; // 'w30r' (1-plane BGR10_XR)
 static constexpr uint32_t kFourccRGhA  = 0x52476841u; // 'RGhA' (RGBA16Float)
 
@@ -70,7 +71,7 @@ static inline ScanoutFormatInfo classifyFormat(uint32_t fourcc, bool enable10Bit
         info.srcFmt = kSrcFmtAr30;
         info.unpack = kUnpackRgba;
         info.bpp = 4u;
-    } else if (fourcc == kFourccB3A8 || fourcc == kFourccW30R) {
+    } else if (fourcc == kFourccB3A8 || fourcc == kFourccLosslessB3A8 || fourcc == kFourccW30R) {
         info.kind = kScanXr10;
         info.srcFmt = kSrcFmtXr30;
         info.unpack = kUnpackBgra;
