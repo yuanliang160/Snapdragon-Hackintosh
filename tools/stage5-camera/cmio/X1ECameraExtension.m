@@ -265,6 +265,9 @@ static void scaleInto(const uint8_t *scratch, CVPixelBufferRef pb)
         lastSeq = seq;
         ++frames;
         if (hostNs - tick >= 5000000000ull) {
+            if (!closed)
+                os_log(gLog, "highlight pixels before=%u after=%u raw clip permille=%u",
+                       isp->pink_in, isp->pink_out, hd->clip_permille);
             os_log(gLog, "%u frames in 5 s, kernel fps %u.%02u, gain x%u/16, boost %.1f, format %lu", frames,
                    hd->fps_x100 / 100u, hd->fps_x100 % 100u, hd->again_x16, (double)boost, (unsigned long)fi);
             frames = 0;

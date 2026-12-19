@@ -20,6 +20,7 @@ struct x1e_isp {
     uint32_t black;            /* 10-bit black level (64) */
     float wb[3];               /* R, G, B gains (G = 1) */
     float ccm[9];              /* row-major, applied to linear white-balanced RGB */
+    uint32_t pink_in, pink_out; /* aggregate highlight counts for this frame */
     float exposure;            /* extra digital gain */
     uint8_t lut[4096];         /* linear 12-bit -> sRGB 8-bit */
     uint16_t rows[3][X1E_ISP_MAX_WIDTH + 4];
@@ -112,6 +113,7 @@ static inline void x1e_isp_process(struct x1e_isp *isp, const uint8_t *raw, uint
                                    uint32_t pitch, int format, int mirror)
 {
     if (width > X1E_ISP_MAX_WIDTH || x0 + outW > width || y0 + outH > height || (x0 | y0) & 1u) return;
+    isp->pink_in = isp->pink_out = 0;
     /* scale 10-bit (minus black) to the LUT's 12 bits, with white balance and the matrix folded into one 3x3 */
     const float range = 1023.0f - (float)isp->black;
     const float k = 4095.0f / range * isp->exposure;
@@ -148,6 +150,38 @@ static inline void x1e_isp_process(struct x1e_isp *isp, const uint8_t *raw, uint
             int vr = (int)(m[0] * fr + m[1] * fg + m[2] * fb);
             int vg = (int)(m[3] * fr + m[4] * fg + m[5] * fb);
             int vb = (int)(m[6] * fr + m[7] * fg + m[8] * fb);
+            /* Near sensor white the clipped channels no longer carry reliable
+             * chroma. Fade the WB/CCM result to neutral only when all three
+             * raw channels approach saturation. Preserve single-channel colours. */
+            if (G > 800 && R > 800 && B > 800) {
+                int floorRaw = R < G ? R : G;
+                if (B < floorRaw) floorRaw = B;
+                const float u = floorRaw >= 992 ? 1.0f : (floorRaw - 800) / 192.0f;
+                const float mix = u * u * (3.0f - 2.0f * u);
+                const int white = (int)((G - bl) * k);
+                vr += (int)((white - vr) * mix);
+                vg += (int)((white - vg) * mix);
+                vb += (int)((white - vb) * mix);
+            }
+            /* Green can reach its ceiling before the lower-sensitivity red
+             * and blue sites. WB pushes those sites past white and the CCM
+             * then subtracts too much green. Use the original green level as
+             * confidence, and require both corrected colour channels to be bright. */
+            if (G > 650 && vr > 3200 && vb > 3200 && vg < 4095) {
+                const int rb = vr < vb ? vr : vb;
+                const int limit = rb < 4095 ? rb : 4095;
+                if (vg < limit) {
+                    const float g = G >= 940 ? 1.0f : (G-650) / 290.0f;
+                    const float c = rb >= 4000 ? 1.0f : (rb-3200) / 800.0f;
+                    const float w = (g*g*(3.0f-2.0f*g)) * (c*c*(3.0f-2.0f*c));
+                    const int white = (int)(fg*k);
+                    const int target = white > limit ? white : limit;
+                    const int pink = limit >= 3900 && (limit-vg) >= 480;
+                    isp->pink_in += pink;
+                    vg += (int)((target-vg)*w);
+                    isp->pink_out += pink && (limit-vg) >= 480;
+                }
+            }
             vr = vr < 0 ? 0 : vr > 4095 ? 4095 : vr;
             vg = vg < 0 ? 0 : vg > 4095 ? 4095 : vg;
             vb = vb < 0 ? 0 : vb > 4095 ? 4095 : vb;
