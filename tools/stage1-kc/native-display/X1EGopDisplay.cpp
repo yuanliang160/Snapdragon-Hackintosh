@@ -699,7 +699,7 @@ private:
     uint64_t fStripeSrcWidth = 0;
     uint64_t fStripeSrcHeight = 0;
     bool fStripeScaled = false;
-    bool fStripeB3A8 = false;
+    uint8_t fStripe10BitMode = 0;   // 0=BGRA8, 1=XR10 (kXr10ToByte), 2=BGR10A2 UNORM (>>2)
     bool fStripeStop = false;
     uint32_t fStripeGen = 0;
     uint32_t fStripeWorkersRunning = 0;
@@ -802,6 +802,7 @@ private:
     uint32_t fDpuVigOrigFetch = 0x00000087u;
     bool fDpuVigIsUbwc = false;
     bool fDpu10BitEnabled = false;
+    bool fNativeMetal = false;
     uint32_t fDpuVigCurFmt = 0x000237FFu;
     uint32_t fDpuVigCurUnpack = 0x03020001u;
     bool fDpuVigIsXr10 = false;
@@ -6529,13 +6530,16 @@ void XnuDisplay::copyStripe(uint32_t stripeIdx)
                     x1eInvalidateCleanLines(rawSrc, lineBytes);
                 memcpy(srcLine, rawSrc, lineBytes);
                 if (stripeIdx == 0) readAbs += mach_absolute_time() - t0;
-                if (fStripeB3A8) {
+                if (fStripe10BitMode == 1u) {
                     for (uint32_t x = 0; x < fRenderWidth; x++) {
                         uint32_t bgr = srcLine[x];
                         srcLine[x] = 0xff000000u | (static_cast<uint32_t>(kXr10ToByte.bytes[(bgr >> 20) & 1023u]) << 16) |
                                      (static_cast<uint32_t>(kXr10ToByte.bytes[(bgr >> 10) & 1023u]) << 8) |
                                      static_cast<uint32_t>(kXr10ToByte.bytes[bgr & 1023u]);
                     }
+                } else if (fStripe10BitMode == 2u) {
+                    for (uint32_t x = 0; x < fRenderWidth; x++)
+                        srcLine[x] = x1e_10bit::bgr10UnormToBgra8(srcLine[x]);
                 }
                 src = reinterpret_cast<const uint8_t *>(srcLine);
             }
@@ -6582,13 +6586,16 @@ void XnuDisplay::copyStripe(uint32_t stripeIdx)
                         x1eInvalidateCleanLines(rawRow, srcCopyBytes);
                     memcpy(srcLine, rawRow, srcCopyBytes);
                     if (stripeIdx == 0) readAbs += mach_absolute_time() - t0;
-                    if (fStripeB3A8) {
+                    if (fStripe10BitMode == 1u) {
                         for (uint32_t x = 0; x < fStripeSrcWidth; x++) {
                             uint32_t bgr = srcLine[x];
                             srcLine[x] = 0xff000000u | (static_cast<uint32_t>(kXr10ToByte.bytes[(bgr >> 20) & 1023u]) << 16) |
                                          (static_cast<uint32_t>(kXr10ToByte.bytes[(bgr >> 10) & 1023u]) << 8) |
                                          static_cast<uint32_t>(kXr10ToByte.bytes[bgr & 1023u]);
                         }
+                    } else if (fStripe10BitMode == 2u) {
+                        for (uint32_t x = 0; x < fStripeSrcWidth; x++)
+                            srcLine[x] = x1e_10bit::bgr10UnormToBgra8(srcLine[x]);
                     }
                     prevSy = sy;
                 }
@@ -7465,7 +7472,7 @@ bool XnuDisplay::captureSurfacePhase1(IOSurface *surface, uint64_t gpuFence, boo
     uint64_t base = ioSurfaceBaseOffset(surface);
     uint32_t format = ioSurfacePixelFormat(surface);
     IOMemoryDescriptor *memory = ioSurfaceMemory(surface);
-    bool isB3A8 = false;
+    uint8_t stripe10BitMode = 0u;
     if (format == kFormatLosslessBGRA) {
         if (ioSurfacePlaneCount(surface) < 1 || !losslessValidBpe(ioSurfacePlaneBytesPerElement(surface, 0)))
             return false;
@@ -7477,15 +7484,17 @@ bool XnuDisplay::captureSurfacePhase1(IOSurface *surface, uint64_t gpuFence, boo
             return false;
         base += ioSurfacePlaneOffset(surface, 0);
         rowBytes = ioSurfacePlaneBytesPerRow(surface, 0);
-        isB3A8 = true;
+        stripe10BitMode = 1u;
     } else if (format == kFormatLosslessB3A8) {
         if (ioSurfacePlaneCount(surface) < 1 || !losslessValidBpe(ioSurfacePlaneBytesPerElement(surface, 0)))
             return false;
         base += ioSurfacePlaneOffset(surface, 0);
         rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0), width);
-        isB3A8 = true;
+        // Under NativeAdrenoMetalV2 (x1e-native-metal=1), '&b38' holds full-range [0..1023] BGR10A2 UNORM;
+        // under CPU Metal (macos-safe), metal2vulkan writes true XR10 [384..894].
+        stripe10BitMode = fNativeMetal ? 2u : 1u;
     }
-    if ((format != kFormatBGRA && !isB3A8) || !memory || !width || !height ||
+    if ((format != kFormatBGRA && stripe10BitMode == 0u) || !memory || !width || !height ||
         width > rowBytes / 4u || base > memory->getLength() || height > (memory->getLength() - base) / rowBytes)
         return false;
 
@@ -7540,7 +7549,7 @@ bool XnuDisplay::captureSurfacePhase1(IOSurface *surface, uint64_t gpuFence, boo
     fStripeSrcWidth = width;
     fStripeSrcHeight = height;
     fStripeScaled = !exact;
-    fStripeB3A8 = isB3A8;
+    fStripe10BitMode = stripe10BitMode;
     __atomic_store_n(&fStripeDirty, 0u, __ATOMIC_RELAXED);
     __atomic_store_n(&fStripeDone, 0u, __ATOMIC_RELAXED);
     const uint32_t workers = fStripeWorkersRunning;
@@ -10375,12 +10384,14 @@ bool XnuDisplay::copySurface(IOSurface *surface, bool refresh)
         rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0), width);
         format = kFormatBGRA;
     }
+    bool b3a8IsUnorm10 = false;
     if (format == kFormatLosslessB3A8) {   // lossless-compressed 'b3a8' colour plane; alpha is not shown
         if (ioSurfacePlaneCount(surface) < 1 || !losslessValidBpe(ioSurfacePlaneBytesPerElement(surface, 0)))
             return false;
         base += ioSurfacePlaneOffset(surface, 0);
         rowBytes = losslessLinearRowBytes(ioSurfacePlaneBytesPerRow(surface, 0), width);
         format = kFormatB3A8;
+        b3a8IsUnorm10 = fNativeMetal;
     } else if (format == kFormatB3A8) {   // the colour plane; alpha is not shown
         if (ioSurfacePlaneCount(surface) < 1 || ioSurfacePlaneBytesPerElement(surface, 0) != 4)
             return false;
@@ -10444,6 +10455,7 @@ bool XnuDisplay::copySurface(IOSurface *surface, bool refresh)
         fStripeSrcWidth = width;
         fStripeSrcHeight = height;
         fStripeScaled = false;
+        fStripe10BitMode = 0u;
         __atomic_store_n(&fStripeDirty, 0u, __ATOMIC_RELAXED);
         __atomic_store_n(&fStripeDone, 0u, __ATOMIC_RELAXED);
         const uint32_t workers = fStripeWorkersRunning;
@@ -10491,6 +10503,7 @@ bool XnuDisplay::copySurface(IOSurface *surface, bool refresh)
             fStripeSrcWidth = width;
             fStripeSrcHeight = height;
             fStripeScaled = true;
+            fStripe10BitMode = 0u;
             __atomic_store_n(&fStripeDirty, 0u, __ATOMIC_RELAXED);
             __atomic_store_n(&fStripeDone, 0u, __ATOMIC_RELAXED);
             const uint32_t workers = fStripeWorkersRunning;
@@ -10534,7 +10547,10 @@ bool XnuDisplay::copySurface(IOSurface *surface, bool refresh)
                 lap(fReadNs);
                 for (uint64_t x = 0; x < copyWidth; x++) {
                     uint32_t bgr = fLine[x];
-                    fLine[x] = 0xff000000u | kXr10ToByte.bytes[bgr >> 20 & 1023] << 16 | kXr10ToByte.bytes[bgr >> 10 & 1023] << 8 | kXr10ToByte.bytes[bgr & 1023];
+                    fLine[x] = b3a8IsUnorm10
+                        ? x1e_10bit::bgr10UnormToBgra8(bgr)
+                        : (0xff000000u | kXr10ToByte.bytes[bgr >> 20 & 1023] << 16 |
+                           kXr10ToByte.bytes[bgr >> 10 & 1023] << 8 | kXr10ToByte.bytes[bgr & 1023]);
                     if (sample) {
                         lit += (fLine[x] & 0xffffff) != 0;
                         raw += bgr != 0;
@@ -10756,6 +10772,9 @@ bool XnuDisplay::createDisplayAttributes()
         uint32_t dpu10En = 0;
         PE_parse_boot_argn("x1e-dpu-10bit", &dpu10En, sizeof(dpu10En));
         fDpu10BitEnabled = !fPanel && (dpu10En != 0);
+        uint32_t nativeMetal = 0;
+        PE_parse_boot_argn("x1e-native-metal", &nativeMetal, sizeof(nativeMetal));
+        fNativeMetal = (nativeMetal != 0);
         if (fDpu10BitEnabled) {
             if (OSObject *color10 = ioavColorWithCapabilities(2, 10, 0, 0, 0, 16, false, nullptr, nullptr, nullptr, nullptr)) {
                 at<uint64_t>(color10, kElementID) = kColorID + 1u;

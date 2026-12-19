@@ -61,7 +61,9 @@ static inline ScanoutFormatInfo classifyFormat(uint32_t fourcc, bool enable10Bit
     }
     if (!enable10Bit)
         return info;
-    if (fourcc == kFourccL10R || fourcc == kFourccAR30) {
+    if (fourcc == kFourccL10R || fourcc == kFourccAR30 || fourcc == kFourccLosslessB3A8) {
+        // '&b38' (kFourccLosslessB3A8) is rendered as full-range [0..1023] Bgr10A2Unorm by NativeAdrenoMetalV2;
+        // classifying as kScan10Bit avoids DSPP PCC XR10 2x contrast stretch & shadow/highlight clipping.
         info.kind = kScan10Bit;
         info.srcFmt = kSrcFmtAr30;
         info.unpack = kUnpackBgra;
@@ -71,7 +73,7 @@ static inline ScanoutFormatInfo classifyFormat(uint32_t fourcc, bool enable10Bit
         info.srcFmt = kSrcFmtAr30;
         info.unpack = kUnpackRgba;
         info.bpp = 4u;
-    } else if (fourcc == kFourccB3A8 || fourcc == kFourccLosslessB3A8 || fourcc == kFourccW30R) {
+    } else if (fourcc == kFourccB3A8 || fourcc == kFourccW30R) {
         info.kind = kScanXr10;
         info.srcFmt = kSrcFmtXr30;
         info.unpack = kUnpackBgra;
@@ -83,6 +85,12 @@ static inline ScanoutFormatInfo classifyFormat(uint32_t fourcc, bool enable10Bit
         info.bpp = 8u;
     }
     return info;
+}
+
+// Convert 10-bit full-range BGR10A2 UNORM [0..1023] into opaque 8-bit BGRA (zero FP/NEON in kernel).
+static inline uint32_t bgr10UnormToBgra8(uint32_t bgr)
+{
+    return 0xFF000000u | (((bgr >> 22) & 0xFFu) << 16) | (((bgr >> 12) & 0xFFu) << 8) | ((bgr >> 2) & 0xFFu);
 }
 
 // Pure-integer IEEE-754 binary16 -> 10-bit unsigned [0..1023] (zero FP/NEON instructions in kernel).
