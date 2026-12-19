@@ -1251,6 +1251,50 @@ static int runIsolatedStep(int step)
     return EINVAL;
 }
 
+static bool waitForFirmwareVfs(uint32_t maxWaitMs)
+{
+    char fwDir[96], dtbPath[160], adspPath[160];
+    getFwDir(fwDir, sizeof(fwDir));
+    snprintf(dtbPath, sizeof(dtbPath), "%s/adsp_dtbs.elf", fwDir);
+    snprintf(adspPath, sizeof(adspPath), "%s/qcadsp8380.mbn", fwDir);
+
+    const uint32_t pollMs = 250u;
+    uint32_t waitedMs = 0u;
+    int rcDtb = 0, rcAdsp = 0;
+    for (;;) {
+        void *hDtb = nullptr;
+        uint64_t szDtb = 0;
+        rcDtb = x1e_adsp_fw_open(dtbPath, &hDtb, &szDtb);
+        if (rcDtb == 0 && hDtb)
+            x1e_adsp_fw_close(hDtb);
+
+        void *hAdsp = nullptr;
+        uint64_t szAdsp = 0;
+        rcAdsp = (rcDtb == 0) ? x1e_adsp_fw_open(adspPath, &hAdsp, &szAdsp) : rcDtb;
+        if (rcAdsp == 0 && hAdsp)
+            x1e_adsp_fw_close(hAdsp);
+
+        if (rcDtb == 0 && rcAdsp == 0) {
+            if (waitedMs > 0u) {
+                IOLog("[x1e-adsp-pas] firmware VFS ready after %ums (%s)\n", waitedMs, fwDir);
+            }
+            return true;
+        }
+        if (waitedMs == 0u) {
+            snprintf(gPas.detail, sizeof(gPas.detail), "waiting_vfs dir=%s", fwDir);
+            IOLog("[x1e-adsp-pas] waiting for firmware VFS (%s, dtb_rc=%d adsp_rc=%d)\n",
+                  fwDir, rcDtb, rcAdsp);
+        }
+        if (waitedMs >= maxWaitMs) {
+            IOLog("[x1e-adsp-pas] firmware VFS wait timed out after %ums (dtb_rc=%d adsp_rc=%d dir=%s)\n",
+                  waitedMs, rcDtb, rcAdsp, fwDir);
+            return false;
+        }
+        IOSleep(pollMs);
+        waitedMs += pollMs;
+    }
+}
+
 static inline int triggerMode(int mode)
 {
     if (mode != 1 && mode != 2 && !(mode >= 10 && mode <= 15))
@@ -1270,10 +1314,11 @@ static inline int triggerMode(int mode)
         __atomic_store_n(&gPas.running, 0, __ATOMIC_RELEASE);
         return rc;
     }
-    // mode == 2: run verified golden sequence (1 -> 10 -> 11 -> 13 -> 14 -> 15) asynchronously
+    // mode == 2: wait for /private/var firmware VFS mount on boot, then run golden sequence asynchronously
     thread_t thr = THREAD_NULL;
     kern_return_t kr = kernel_thread_start([](void *, wait_result_t) {
         thread_set_thread_name(current_thread(), "x1e-adsp-pas");
+        (void)waitForFirmwareVfs(45000u);
         (void)runSurveyOnly();
         const int seq[5] = { 10, 11, 13, 14, 15 };
         for (unsigned i = 0; i < 5u; ++i) {
