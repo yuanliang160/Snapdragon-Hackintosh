@@ -4696,10 +4696,13 @@ static thread_call_t gX1ECursorSysctlCall = nullptr;
 // ("Use sysctl_register_oid_early to register permanent nodes", 4.23 R1 boots 1 and 2, 2026-12-03). Registered from a
 // thread call some seconds after start() so that a failure here cannot keep the framebuffer from coming up.
 static constexpr uint64_t kX1ELidGpioPhys = 0x0F15C000ULL; // TLMM GPIO 92 (active-low: 1=open, 0=closed)
+static constexpr uint64_t kX1ELidPullGpioPhys = 0x0F147000ULL; // TLMM GPIO 71 ("lid-pull-n" in Linux hall-int-n-state: input + pull-up)
 static constexpr uint64_t kX1ECamPrivacyGpioPhys = 0x0F163000ULL; // TLMM GPIO 99 (camera privacy switch, active-low)
 static IOMemoryMap *gX1ELidMap = nullptr;
+static IOMemoryMap *gX1ELidPullMap = nullptr;
 static IOMemoryMap *gX1ECamPrivacyMap = nullptr;
 static volatile uint32_t *gX1ELidReg = nullptr;
+static volatile uint32_t *gX1ELidPullReg = nullptr;
 static volatile uint32_t *gX1ECamPrivacyReg = nullptr;
 static thread_call_t gX1ELidPollCall = nullptr;
 static IONotifier *gX1ESleepNotifier = nullptr;
@@ -4711,12 +4714,14 @@ static uint32_t gX1ELidCandStreak = 0u;
 static bool gX1ELidSysctlRegistered = false;
 static bool gX1ELidPinConfigured = false;
 static uint32_t gX1ELidCtlBefore = 0;
+static uint32_t gX1ELidPullCtlBefore = 0;
 
 // Glymur TLMM per-pin block: ctl at +0x0 (mux [5:2], pull [1:0], OE bit 9), io at +0x4 (IN bit 0, OUT bit 1).
-// Mirror the mainline "hall_int_n_default" state: function gpio, bias disabled, input (OE=0).
+// Mirror the Linux "hall-int-n-state": gpio92 function gpio + bias-disable, gpio71 function gpio + bias-pull-up + output-disable.
 static constexpr uint32_t kX1ELidCtlMuxMask = 0xFu << 2;
 static constexpr uint32_t kX1ELidCtlPullMask = 0x3u << 0;
 static constexpr uint32_t kX1ELidCtlOeBit = 1u << 9;
+static constexpr uint32_t kX1ELidCtlPullUp = 3u;
 
 static void x1eConfigureLidPin()
 {
@@ -4729,6 +4734,24 @@ static void x1eConfigureLidPin()
         gX1ELidReg[0] = configured;
         (void)gX1ELidReg[0];
         __sync_synchronize();
+    }
+    if (!gX1ELidPullReg) {
+        if (IODeviceMemory *m = IODeviceMemory::withRange(kX1ELidPullGpioPhys, 0x1000ULL)) {
+            gX1ELidPullMap = m->map(kIOMapAnywhere | kIOMapInhibitCache);
+            m->release();
+            if (gX1ELidPullMap)
+                gX1ELidPullReg = reinterpret_cast<volatile uint32_t *>(gX1ELidPullMap->getVirtualAddress());
+        }
+    }
+    if (gX1ELidPullReg) {
+        const uint32_t ctl71 = gX1ELidPullReg[0];
+        gX1ELidPullCtlBefore = ctl71;
+        const uint32_t configured71 = (ctl71 & ~(kX1ELidCtlMuxMask | kX1ELidCtlPullMask | kX1ELidCtlOeBit)) | kX1ELidCtlPullUp;
+        if (configured71 != ctl71) {
+            gX1ELidPullReg[0] = configured71;
+            (void)gX1ELidPullReg[0];
+            __sync_synchronize();
+        }
     }
     gX1ELidPinConfigured = true;
 }
@@ -4766,18 +4789,21 @@ static int x1eLidRawSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *
     }
     const uint32_t camCtl = gX1ECamPrivacyReg ? gX1ECamPrivacyReg[0] : 0u;
     const uint32_t camIo = gX1ECamPrivacyReg ? gX1ECamPrivacyReg[1] : 0u;
-    char buffer[256] = {};
+    const uint32_t g71Ctl = gX1ELidPullReg ? gX1ELidPullReg[0] : 0u;
+    const uint32_t g71Io = gX1ELidPullReg ? gX1ELidPullReg[1] : 0u;
+    char buffer[320] = {};
     const int count = snprintf(buffer, sizeof(buffer),
-                               "open=%d ctl=0x%08x io=0x%08x intr_cfg=0x%08x intr_sts=0x%08x before=0x%08x configured=%d cam99_ctl=0x%08x cam99_io=0x%08x\n",
+                               "open=%d ctl=0x%08x io=0x%08x intr_cfg=0x%08x intr_sts=0x%08x before=0x%08x configured=%d "
+                               "g71_ctl=0x%08x g71_io=0x%08x g71_before=0x%08x cam99_ctl=0x%08x cam99_io=0x%08x\n",
                                open, ctl, io, intrCfg, intrSts, gX1ELidCtlBefore, gX1ELidPinConfigured ? 1 : 0,
-                               camCtl, camIo);
+                               g71Ctl, g71Io, gX1ELidPullCtlBefore, camCtl, camIo);
     if (count <= 0)
         return EIO;
     return SYSCTL_OUT(req, buffer, static_cast<size_t>(count) + 1u);
 }
 SYSCTL_OID_MANUAL(_debug, OID_AUTO, x1e_lid_raw, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
                   nullptr, 0, x1eLidRawSysctl, "A",
-                  "X1E lid GPIO 92 and camera-switch GPIO 99 TLMM registers (diagnostic)");
+                  "X1E lid GPIO 92, lid-pull GPIO 71 and camera-switch GPIO 99 TLMM registers (diagnostic)");
 
 static int x1eLidPullSysctl(struct sysctl_oid *oidp, void *arg1, int arg2, struct sysctl_req *req)
 {
@@ -4800,6 +4826,28 @@ static int x1eLidPullSysctl(struct sysctl_oid *oidp, void *arg1, int arg2, struc
 SYSCTL_OID_MANUAL(_debug, OID_AUTO, x1e_lid_pull, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
                   nullptr, 0, x1eLidPullSysctl, "I",
                   "X1E lid GPIO 92 pull test (0 none, 1 pull-down, 2 keeper, 3 pull-up)");
+
+static int x1eLidPull71Sysctl(struct sysctl_oid *oidp, void *arg1, int arg2, struct sysctl_req *req)
+{
+    (void)arg1; (void)arg2;
+    int val = gX1ELidPullReg ? static_cast<int>(gX1ELidPullReg[0] & kX1ELidCtlPullMask) : -1;
+    const int error = sysctl_handle_int(oidp, &val, 0, req);
+    if (error || !req->newptr)
+        return error;
+    if (!gX1ELidPullReg || val < 0 || val > 3)
+        return EINVAL;
+    const uint32_t ctl = gX1ELidPullReg[0];
+    const uint32_t next = (ctl & ~kX1ELidCtlPullMask) | static_cast<uint32_t>(val);
+    if (next != ctl) {
+        gX1ELidPullReg[0] = next;
+        (void)gX1ELidPullReg[0];
+        __sync_synchronize();
+    }
+    return 0;
+}
+SYSCTL_OID_MANUAL(_debug, OID_AUTO, x1e_lid_pull71, CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
+                  nullptr, 0, x1eLidPull71Sysctl, "I",
+                  "X1E lid-pull-n GPIO 71 pull test (0 none, 1 pull-down, 2 keeper, 3 pull-up)");
 
 static int x1eLidOpenSysctl(struct sysctl_oid *oidp, void *arg1, int arg2, struct sysctl_req *req)
 {
@@ -5047,6 +5095,7 @@ static void x1eRegisterCursorSysctls(thread_call_param_t, thread_call_param_t)
     sysctl_register_oid(&sysctl__debug_x1e_lid_open);
     sysctl_register_oid(&sysctl__debug_x1e_lid_raw);
     sysctl_register_oid(&sysctl__debug_x1e_lid_pull);
+    sysctl_register_oid(&sysctl__debug_x1e_lid_pull71);
     gX1ELidSysctlRegistered = true;
     (void)x1eReadLidOpenRaw();
     if (!gX1ESleepNotifier)
@@ -5489,6 +5538,7 @@ void XnuDisplay::stop(IOService *provider)
                 sysctl_unregister_oid(&sysctl__debug_x1e_lid_open);
                 sysctl_unregister_oid(&sysctl__debug_x1e_lid_raw);
                 sysctl_unregister_oid(&sysctl__debug_x1e_lid_pull);
+                sysctl_unregister_oid(&sysctl__debug_x1e_lid_pull71);
                 gX1ELidSysctlRegistered = false;
             }
             gX1ECursorSysctlsRegistered = false;
