@@ -4706,6 +4706,29 @@ static int32_t gX1ELidReportedState = -1;
 static int32_t gX1ELidCandState = -1;
 static uint32_t gX1ELidCandStreak = 0u;
 static bool gX1ELidSysctlRegistered = false;
+static bool gX1ELidPinConfigured = false;
+static uint32_t gX1ELidCtlBefore = 0;
+
+// Glymur TLMM per-pin block: ctl at +0x0 (mux [5:2], pull [1:0], OE bit 9), io at +0x4 (IN bit 0, OUT bit 1).
+// Mirror the mainline "hall_int_n_default" state: function gpio, bias disabled, input (OE=0).
+static constexpr uint32_t kX1ELidCtlMuxMask = 0xFu << 2;
+static constexpr uint32_t kX1ELidCtlPullMask = 0x3u << 0;
+static constexpr uint32_t kX1ELidCtlOeBit = 1u << 9;
+
+static void x1eConfigureLidPin()
+{
+    if (!gX1ELidReg || gX1ELidPinConfigured)
+        return;
+    const uint32_t ctl = gX1ELidReg[0];
+    gX1ELidCtlBefore = ctl;
+    const uint32_t configured = ctl & ~(kX1ELidCtlMuxMask | kX1ELidCtlPullMask | kX1ELidCtlOeBit);
+    if (configured != ctl) {
+        gX1ELidReg[0] = configured;
+        (void)gX1ELidReg[0];
+        __sync_synchronize();
+    }
+    gX1ELidPinConfigured = true;
+}
 
 static int x1eReadLidOpenRaw()
 {
@@ -4719,8 +4742,25 @@ static int x1eReadLidOpenRaw()
     }
     if (!gX1ELidReg)
         return 1; // fail-open if mapping unavailable
+    x1eConfigureLidPin();
     return (gX1ELidReg[1] & 1u) != 0u ? 1 : 0;
 }
+
+static int x1eLidRawSysctl(struct sysctl_oid *, void *, int, struct sysctl_req *req)
+{
+    const int open = x1eReadLidOpenRaw();
+    const uint32_t ctl = gX1ELidReg ? gX1ELidReg[0] : 0u;
+    const uint32_t io = gX1ELidReg ? gX1ELidReg[1] : 0u;
+    char buffer[160] = {};
+    const int count = snprintf(buffer, sizeof(buffer), "open=%d ctl=0x%08x io=0x%08x before=0x%08x configured=%d\n",
+                               open, ctl, io, gX1ELidCtlBefore, gX1ELidPinConfigured ? 1 : 0);
+    if (count <= 0)
+        return EIO;
+    return SYSCTL_OUT(req, buffer, static_cast<size_t>(count) + 1u);
+}
+SYSCTL_OID_MANUAL(_debug, OID_AUTO, x1e_lid_raw, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_ANYBODY | CTLFLAG_LOCKED,
+                  nullptr, 0, x1eLidRawSysctl, "A",
+                  "X1E lid GPIO 92 TLMM registers (diagnostic: open, ctl, io, pre-config ctl)");
 
 static int x1eLidOpenSysctl(struct sysctl_oid *oidp, void *arg1, int arg2, struct sysctl_req *req)
 {
@@ -4966,6 +5006,7 @@ static void x1eRegisterCursorSysctls(thread_call_param_t, thread_call_param_t)
     sysctl_register_oid(&sysctl__debug_x1e_fastrpc_status);
     x1eAlsPublishStart();
     sysctl_register_oid(&sysctl__debug_x1e_lid_open);
+    sysctl_register_oid(&sysctl__debug_x1e_lid_raw);
     gX1ELidSysctlRegistered = true;
     (void)x1eReadLidOpenRaw();
     if (!gX1ESleepNotifier)
@@ -5406,6 +5447,7 @@ void XnuDisplay::stop(IOService *provider)
             sysctl_unregister_oid(&sysctl__debug_x1e_vbl_log);
             if (gX1ELidSysctlRegistered) {
                 sysctl_unregister_oid(&sysctl__debug_x1e_lid_open);
+                sysctl_unregister_oid(&sysctl__debug_x1e_lid_raw);
                 gX1ELidSysctlRegistered = false;
             }
             gX1ECursorSysctlsRegistered = false;
