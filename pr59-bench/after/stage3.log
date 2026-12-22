@@ -1,0 +1,23 @@
+==> Staging binaries to Yoga /tmp
+==> [gb7] round 1/3 cpu
+    Single-Core Score             2176
+    Multi-Core Score             14637
+==> [gb7] round 1/3 metal
+    GPU Score                    21318
+==> [gb7] round 1/3 opencl
+    GPU Score                    15732
+==> [gb7] round 2/3 cpu
+    Single-Core Score             2214
+    Multi-Core Score             14526
+==> [gb7] round 2/3 metal
+    GPU Score                    21188
+==> [gb7] round 2/3 opencl
+    GPU Score                    15689
+==> [gb7] round 3/3 cpu
+    Single-Core Score             2223
+    Multi-Core Score             14384
+==> [gb7] round 3/3 metal
+    GPU Score                    21183
+==> [gb7] round 3/3 opencl
+    GPU Score                    15712
+=== DONE: /Users/yuanliang/Downloads/Antigravity/20261216_骁龙黑苹果适配/tools/pr-perf/results/prA-after-integ ===

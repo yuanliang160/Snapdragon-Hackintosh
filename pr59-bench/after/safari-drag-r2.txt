@@ -1,0 +1,2 @@
+[NM-V2 pid=1195] base limits: filled 46 fields in 264 bytes
+auto_safari_drag: frames=1347 drag_ok=1347 drag_fail=0 init_xy=(160,120,1100x640) mid_xy=(165,194) end_xy=(160,120) out=/tmp/safari-drag.json

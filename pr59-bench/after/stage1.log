@@ -1,0 +1,104 @@
+==> [sysinfo] -> /Users/yuanliang/Downloads/Antigravity/20261216_骁龙黑苹果适配/tools/pr-perf/results/prA-after-integ/sysinfo.txt
+=== Kernel & Boot Args ===
+Darwin yoga-host 25.5.0 Darwin Kernel Version 25.5.0: Fri Dec 18 10:46:14 PM CST 2026; yuanliang:obj/DEVELOPMENT_ARM64_BCM2837 arm64
+-v vc-text=1 cpus=10 sheng-smp=1 rootauth=0 amfi_get_out_of_my_way=1 lp-sip0=2287 droidvm-display-hz=90 droidvm-timebase-hz=24000000 ca-free-wakeup=1 ca-triple-buffer=1 x1e-panic-wait=25 x1e-boot-wdog=300 k27-deny-exec=/usr/libexec/mobileactivationd,/usr/libexec/ospredictiond,/usr/libexec/dasd x1e-native-metal=1 x1e-fb-bgra=1 x1e-gpu-irq=1 x1e-gpu-dcvs=1 x1e-dpu-irq=2 x1e-ets=1 x1e-dpu-flip=2 x1e-scale=1 x1e-gpu-va-gib=4 x1e-wifi-aj=0 x1e-wifi-irq=1 x1e-bt=4 x1e-dpu-90hz=2 x1e-relbuf-info=1 x1e-surface-fence=1 x1e-gpu-preempt=3 x1e-hid-irq=2 x1e-cpufreq=3 x1e-memlat=1 x1e-batt=1 x1e-qrtr-probe=1 x1e-backlight=1 x1e-dpu-pcc=1 x1e-dpu-10bit=1 x1e-ssbs=1 x1e-gpu-cboost=11 x1e-gpu-2m-pages=1 x1e-ddr-bw-floor=1 x1e-ext=2 x1e-gpu-dcvs-min=2 x1e-gpu-dcvs-swap-opp=6 x1e-gpu-bw-fix=1 x1e-gpu-llcc=1 x1e-gpu-pt-wb=1 x1e-gpu-actlr=0x303 x1e-dp-auto=3 x1e-awdl=1 x1e-bt-coex=1 x1e-awdl-dp=4 x1e-gpu-anim-opp=10 x1e-typec-pan=3 x1e-adsp-pas=2 x1e-audio=3 x1e-touch-native=2 x1e-camera=3 x1e-dp-ltopts=256
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+=== Battery ===
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=7471203)	92%; charging; (no estimate) present: true
+=== Sysctl Knobs ===
+  debug.x1e_boot_wdog              = 0
+  debug.x1e_gpu_opp_lock           = 0
+  debug.x1e_gpu_dcvs_swap_opp      = 6
+  debug.x1e_gpu_2m_pages           = 1
+  debug.x1e_gpu_llcc               = 1
+  debug.x1e_ddr_bw_floor           = 1
+  debug.x1e_gpu_slumber            = 0
+  debug.x1e_ec_fan                 = 2814
+  debug.x1e_sleep_enable           = 0
+  debug.x1e_sleep_max              = 0
+==> Staging binaries to Yoga /tmp
+==> [microbench] round 1/3 (DCVS)
+==> [microbench] round 1/3 (OPP=11 locked)
+  dcvs  BENCH_BW_SCALAR: 71.07 GB/s (30.22 ms for 16 x 128MB)
+  dcvs  BENCH_BW_VEC4: 75.13 GB/s (28.58 ms for 16 x 128MB)
+  dcvs  BENCH_ALU_FP32: 1.147 TFLOPS (59.91 ms)
+  dcvs  BENCH_ALU_FP16: 1.219 TFLOPS (56.36 ms)
+  dcvs  BENCH_DISPATCH_RAW_500: 1.41 ms (2.81 us/dispatch)
+  dcvs  BENCH_DISPATCH_INDEP_500: 1.14 ms (2.28 us/dispatch)
+  dcvs  BENCH_SUBMIT_SYNC_100: 4.28 ms (42.80 us/submit)
+  dcvs  BENCH_SGEMM_1024: 97.33 GFLOPS (220.63 ms for 10 reps, C[0]=107.52)
+  dcvs  BENCH_BLUR3K_6PASS: avg=1.11 ms p50=1.11 ms p95=1.20 ms max=1.27 ms (eq 898.8 FPS)
+  opp11 BENCH_BW_SCALAR: 73.70 GB/s (29.14 ms for 16 x 128MB)
+  opp11 BENCH_BW_VEC4: 74.56 GB/s (28.80 ms for 16 x 128MB)
+  opp11 BENCH_ALU_FP32: 1.147 TFLOPS (59.92 ms)
+  opp11 BENCH_ALU_FP16: 1.218 TFLOPS (56.40 ms)
+  opp11 BENCH_DISPATCH_RAW_500: 2.16 ms (4.32 us/dispatch)
+  opp11 BENCH_DISPATCH_INDEP_500: 2.46 ms (4.93 us/dispatch)
+  opp11 BENCH_SUBMIT_SYNC_100: 7.66 ms (76.59 us/submit)
+  opp11 BENCH_SGEMM_1024: 97.33 GFLOPS (220.63 ms for 10 reps, C[0]=107.52)
+  opp11 BENCH_BLUR3K_6PASS: avg=1.10 ms p50=1.09 ms p95=1.14 ms max=1.33 ms (eq 912.0 FPS)
+==> [microbench] round 2/3 (DCVS)
+==> [microbench] round 2/3 (OPP=11 locked)
+  dcvs  BENCH_BW_SCALAR: 73.82 GB/s (29.09 ms for 16 x 128MB)
+  dcvs  BENCH_BW_VEC4: 74.23 GB/s (28.93 ms for 16 x 128MB)
+  dcvs  BENCH_ALU_FP32: 1.147 TFLOPS (59.91 ms)
+  dcvs  BENCH_ALU_FP16: 1.219 TFLOPS (56.37 ms)
+  dcvs  BENCH_DISPATCH_RAW_500: 1.13 ms (2.27 us/dispatch)
+  dcvs  BENCH_DISPATCH_INDEP_500: 1.26 ms (2.52 us/dispatch)
+  dcvs  BENCH_SUBMIT_SYNC_100: 4.15 ms (41.49 us/submit)
+  dcvs  BENCH_SGEMM_1024: 97.32 GFLOPS (220.66 ms for 10 reps, C[0]=107.52)
+  dcvs  BENCH_BLUR3K_6PASS: avg=1.11 ms p50=1.12 ms p95=1.14 ms max=1.32 ms (eq 897.8 FPS)
+  opp11 BENCH_BW_SCALAR: 74.47 GB/s (28.84 ms for 16 x 128MB)
+  opp11 BENCH_BW_VEC4: 74.20 GB/s (28.94 ms for 16 x 128MB)
+  opp11 BENCH_ALU_FP32: 1.147 TFLOPS (59.91 ms)
+  opp11 BENCH_ALU_FP16: 1.219 TFLOPS (56.36 ms)
+  opp11 BENCH_DISPATCH_RAW_500: 1.26 ms (2.52 us/dispatch)
+  opp11 BENCH_DISPATCH_INDEP_500: 1.47 ms (2.94 us/dispatch)
+  opp11 BENCH_SUBMIT_SYNC_100: 3.65 ms (36.50 us/submit)
+  opp11 BENCH_SGEMM_1024: 97.34 GFLOPS (220.62 ms for 10 reps, C[0]=107.52)
+  opp11 BENCH_BLUR3K_6PASS: avg=1.11 ms p50=1.11 ms p95=1.14 ms max=1.35 ms (eq 903.5 FPS)
+==> [microbench] round 3/3 (DCVS)
+==> [microbench] round 3/3 (OPP=11 locked)
+  dcvs  BENCH_BW_SCALAR: 70.34 GB/s (30.53 ms for 16 x 128MB)
+  dcvs  BENCH_BW_VEC4: 78.42 GB/s (27.38 ms for 16 x 128MB)
+  dcvs  BENCH_ALU_FP32: 1.147 TFLOPS (59.92 ms)
+  dcvs  BENCH_ALU_FP16: 1.218 TFLOPS (56.40 ms)
+  dcvs  BENCH_DISPATCH_RAW_500: 1.02 ms (2.04 us/dispatch)
+  dcvs  BENCH_DISPATCH_INDEP_500: 1.05 ms (2.09 us/dispatch)
+  dcvs  BENCH_SUBMIT_SYNC_100: 2.95 ms (29.53 us/submit)
+  dcvs  BENCH_SGEMM_1024: 97.32 GFLOPS (220.66 ms for 10 reps, C[0]=107.52)
+  dcvs  BENCH_BLUR3K_6PASS: avg=1.11 ms p50=1.12 ms p95=1.14 ms max=1.30 ms (eq 897.0 FPS)
+  opp11 BENCH_BW_SCALAR: 73.23 GB/s (29.33 ms for 16 x 128MB)
+  opp11 BENCH_BW_VEC4: 74.07 GB/s (28.99 ms for 16 x 128MB)
+  opp11 BENCH_ALU_FP32: 1.147 TFLOPS (59.92 ms)
+  opp11 BENCH_ALU_FP16: 1.219 TFLOPS (56.38 ms)
+  opp11 BENCH_DISPATCH_RAW_500: 1.06 ms (2.12 us/dispatch)
+  opp11 BENCH_DISPATCH_INDEP_500: 1.05 ms (2.10 us/dispatch)
+  opp11 BENCH_SUBMIT_SYNC_100: 2.84 ms (28.41 us/submit)
+  opp11 BENCH_SGEMM_1024: 97.30 GFLOPS (220.71 ms for 10 reps, C[0]=107.52)
+  opp11 BENCH_BLUR3K_6PASS: avg=1.14 ms p50=1.12 ms p95=1.21 ms max=1.43 ms (eq 875.6 FPS)
+==> [pixels] round 1/3
+  [ok] 18_nocopy_buf_b2t_private_32x32 (128x128)
+  [ok] 19_rgba16f_512_atlas_replace_region (128x128)
+  [ok] 20_atlas_reuse_after_gpu_read (192x64)
+  [ok] 21_fs_prefetch_after_pso_switch (128x128)
+
+Total wrong pixels across all tests: 0
+==> [pixels] round 2/3
+  [ok] 18_nocopy_buf_b2t_private_32x32 (128x128)
+  [ok] 19_rgba16f_512_atlas_replace_region (128x128)
+  [ok] 20_atlas_reuse_after_gpu_read (192x64)
+  [ok] 21_fs_prefetch_after_pso_switch (128x128)
+
+Total wrong pixels across all tests: 0
+==> [pixels] round 3/3
+  [ok] 18_nocopy_buf_b2t_private_32x32 (128x128)
+  [ok] 19_rgba16f_512_atlas_replace_region (128x128)
+  [ok] 20_atlas_reuse_after_gpu_read (192x64)
+  [ok] 21_fs_prefetch_after_pso_switch (128x128)
+
+Total wrong pixels across all tests: 0
+=== DONE: /Users/yuanliang/Downloads/Antigravity/20261216_骁龙黑苹果适配/tools/pr-perf/results/prA-after-integ ===

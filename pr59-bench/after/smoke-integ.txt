@@ -1,0 +1,32 @@
+=== uname / sw_vers ===
+Darwin yoga-host 25.5.0 Darwin Kernel Version 25.5.0: Fri Dec 18 10:46:14 PM CST 2026; yuanliang:obj/DEVELOPMENT_ARM64_BCM2837 arm64
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+=== hw.cpu / mem ===
+10
+17179869184
+14761852928
+Apple M5 Pro
+=== memlat / cpufreq sysctls ===
+=== battery ===
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=7471203)	92%; charging; (no estimate) present: true
+=== displays ===
+          Resolution: 2944 x 1840
+          UI Looks like: 1472 x 920 @ 90.00Hz
+          Main Display: Yes
+          Online: Yes
+=== kern.bootargs ===
+-v vc-text=1 cpus=10 sheng-smp=1 rootauth=0 amfi_get_out_of_my_way=1 lp-sip0=2287 droidvm-display-hz=90 droidvm-timebase-hz=24000000 ca-free-wakeup=1 ca-triple-buffer=1 x1e-panic-wait=25 x1e-boot-wdog=300 k27-deny-exec=/usr/libexec/mobileactivationd,/usr/libexec/ospredictiond,/usr/libexec/dasd x1e-native-metal=1 x1e-fb-bgra=1 x1e-gpu-irq=1 x1e-gpu-dcvs=1 x1e-dpu-irq=2 x1e-ets=1 x1e-dpu-flip=2 x1e-scale=1 x1e-gpu-va-gib=4 x1e-wifi-aj=0 x1e-wifi-irq=1 x1e-bt=4 x1e-dpu-90hz=2 x1e-relbuf-info=1 x1e-surface-fence=1 x1e-gpu-preempt=3 x1e-hid-irq=2 x1e-cpufreq=3 x1e-memlat=1 x1e-batt=1 x1e-qrtr-probe=1 x1e-backlight=1 x1e-dpu-pcc=1 x1e-dpu-10bit=1 x1e-ssbs=1 x1e-gpu-cboost=11 x1e-gpu-2m-pages=1 x1e-ddr-bw-floor=1 x1e-ext=2 x1e-gpu-dcvs-min=2 x1e-gpu-dcvs-swap-opp=6 x1e-gpu-bw-fix=1 x1e-gpu-llcc=1 x1e-gpu-pt-wb=1 x1e-gpu-actlr=0x303 x1e-dp-auto=3 x1e-awdl=1 x1e-bt-coex=1 x1e-awdl-dp=4 x1e-gpu-anim-opp=10 x1e-typec-pan=3 x1e-adsp-pas=2 x1e-audio=3 x1e-touch-native=2 x1e-camera=3 x1e-dp-ltopts=256
+debug.x1e_gpu_opp_lock: 0
+debug.x1e_cpufreq_probe: 1
+debug.x1e_cpufreq_khz: 3417600
+debug.x1e_cpufreq_gov: 3
+debug.x1e_cpufreq_clusters: c0=3417600kHz(13%) c1=3417600kHz(2%) c2=998400kHz(6%) thr=0
+debug.x1e_cpufreq_c0_khz: 3417600
+debug.x1e_cpufreq_c1_khz: 3417600
+debug.x1e_cpufreq_c2_khz: 998400
+debug.x1e_memlat: 1
+debug.x1e_memlat_status: run=1 cfg=1 ver=0x10000(rc=0,st=0) tx=70 fail=0/0(rc=0,st=0) ddr=[4224000,200000,547000,2092000]kHz llcc=[1066000,300000,300000]kHz qos=[1000,0,0] ddrMin=200000 qrc=0
+debug.x1e_memlat_ddr_min: 200000
