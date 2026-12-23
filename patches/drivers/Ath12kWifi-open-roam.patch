@@ -1,0 +1,55 @@
+--- a/tools/prepare-supplicant.py
++++ b/tools/prepare-supplicant.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Stage the verified release; alter only backend registration and notifications."""
++"""Stage the verified release; adapt the backend, notifications and open-network state."""
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -35,6 +35,13 @@
+     staged[name] = before.replace(old, new).encode()
+     record = changes.setdefault(name, {"original_sha256": hashlib.sha256(before.encode()).hexdigest()})
+     record["staged_sha256"] = hashlib.sha256(staged[name]).hexdigest()
++
++# SME retains wpa_proto from the previous secured BSS when selecting
++# an open network. Keep the protocol consistent with the NONE ciphers.
++replace("wpa_supplicant/wpa_supplicant.c",
++        "\twpa_s->group_cipher = WPA_CIPHER_NONE;\n\twpa_s->mgmt_group_cipher = 0;",
++        "\twpa_s->group_cipher = WPA_CIPHER_NONE;\n\twpa_s->mgmt_group_cipher = 0;\n"
++        "\tif (ssid->key_mgmt == WPA_KEY_MGMT_NONE)\n\t\twpa_s->wpa_proto = 0;")
+ 
+ replace("src/drivers/drivers.mak", "##### COMMON DRIVERS\n", """##### COMMON DRIVERS
+ 
+--- a/tests/supplicant_test.c
++++ b/tests/supplicant_test.c
+@@ -758,7 +758,7 @@
+ {
+   assert(argc == 3);
+   const char *mode = argv[2];
+-  open_network = !strcmp(mode, "open");
++  open_network = !strcmp(mode, "open") || !strcmp(mode, "open-after-rsn") || !strcmp(mode, "open-after-wpa");
+   wrong_password = !strcmp(mode, "wrong");
+   scan_mode = !strcmp(mode, "scan");
+   scan_abort_join_mode = !strcmp(mode, "scan-abort-join");
+@@ -801,6 +801,9 @@
+   struct wpa_interface interface; os_memset(&interface, 0, sizeof(interface));
+   interface.ifname = "en0"; interface.driver = "sheng"; interface.confname = argv[1];
+   supplicant = wpa_supplicant_add_iface(global, &interface, NULL); assert(supplicant);
++  /* Simulate a previous secured join on the same interface. */
++  if (!strcmp(mode, "open-after-rsn")) supplicant->wpa_proto = WPA_PROTO_RSN;
++  if (!strcmp(mode, "open-after-wpa")) supplicant->wpa_proto = WPA_PROTO_WPA;
+   eloop_register_timeout(0, 1000, check, NULL, NULL);
+   eloop_register_timeout(12, 0, timeout, NULL, NULL);
+   wpa_supplicant_run(global);
+--- a/tools/test-supplicant.py
++++ b/tools/test-supplicant.py
+@@ -58,6 +58,8 @@
+     "wpa2-marks",
+     "wpa3-sae-marks",
+     "open",
++    "open-after-rsn",
++    "open-after-wpa",
+     "wrong",
+     "wrong-sae",
+     "wrong-sae-local",

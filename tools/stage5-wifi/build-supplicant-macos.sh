@@ -18,6 +18,12 @@ OBJ="$SRC/out/wpa-macos"
 OUT="$ROOT/build/stage5-wifi/bundle"
 mkdir -p "$OBJ" "$OUT"
 
+# Apply after the X1E overlay, including in existing build trees.
+OPEN_PATCH="$ROOT/patches/drivers/Ath12kWifi-open-roam.patch"
+if ! git -C "$SRC" apply --reverse --check "$OPEN_PATCH" 2>/dev/null; then
+  git -C "$SRC" apply --check "$OPEN_PATCH"
+  git -C "$SRC" apply "$OPEN_PATCH"
+fi
 python3 "$SRC/tools/prepare-supplicant.py" >/dev/null
 TARGET=(-target arm64-apple-macos15.0 -isysroot "$SDK")
 CFLAGS="${TARGET[*]} -O2 -g -Wall -MMD -Werror=implicit-function-declaration -I$SRC/include -I$SRC/userspace -I$SRC/out/wpa-src/wpa_supplicant"
