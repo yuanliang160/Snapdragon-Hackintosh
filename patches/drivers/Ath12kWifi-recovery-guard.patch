@@ -1,0 +1,65 @@
+--- /home/yuanliang/wifi-msi-diag-backup/minimal/nw_wifi.c.minimal	2026-12-23 12:12:59.602862053 +0800
++++ nw_wifi.c	2026-12-23 15:45:53.602135425 +0800
+@@ -24,6 +24,19 @@
+ struct nw_wifi_stats nw_wifi_stats;
+ static struct ieee80211_hw *g_hw;
+ void nw_wifi_hw_ready(struct ieee80211_hw *hw) { g_hw = hw; }
++/* Firmware-crash recovery owns the hw state machine from EE_RDDM until ieee80211_restart_hw() runs the reconfig.
++ * A netdev close/open in that window drives ath12k_mac_op_stop()/ath12k_mac_op_start() into the dead WMI
++ * channel (-ESHUTDOWN) and leaves ah->state OFF, so reconfig_complete() skips wake_queues()/recovery. */
++bool nw_wifi_recovering(void) {
++  struct ieee80211_hw *hw = __atomic_load_n(&g_hw, __ATOMIC_ACQUIRE);
++  if (!hw) return false;
++  struct ath12k_hw *ah = ath12k_hw_to_ah(hw);
++  if (READ_ONCE(ah->state) == ATH12K_HW_STATE_RESTARTING) return true;
++  struct ath12k *ar = ath12k_ah_to_ar(ah, 0);
++  return ar && ar->ab &&
++         (test_bit(ATH12K_FLAG_CRASH_FLUSH, &ar->ab->dev_flags) ||
++          test_bit(ATH12K_FLAG_RECOVERY, &ar->ab->dev_flags));
++}
+ int lx_init_cfg80211_init(void);
+ int lx_init_ieee80211_init(void);
+ void lx_exit_cfg80211_exit(void);
+--- /home/yuanliang/wifi-msi-diag-backup/minimal/nw_cfg80211_control.c.minimal	2026-12-18 21:57:40.000000000 +0800
++++ nw_cfg80211_control.c	2026-12-23 15:45:53.602333657 +0800
+@@ -9,6 +9,8 @@
+ #include "nw_control_endpoint.h"
+ #include "nw_cfg80211_control.h"
+ 
++bool nw_wifi_recovering(void);
++
+ static struct net_device *primary;
+ static struct nw_cfg80211_observer observer;
+ static uint64_t owner, generation = 1;
+@@ -381,6 +383,7 @@
+        request->header.operation == NW_CONTROL_ASSOCIATE) &&
+       observer.before_sta_scan)
+     observer.before_sta_scan();
++  if (radio_enabled && nw_wifi_recovering() && !netif_running(primary)) return NW_CONTROL_BUSY;
+   rtnl_lock();
+   /* ndo_open and netdev notifiers take the wiphy mutex internally. */
+   int result = radio_enabled ? dev_open(primary, NULL) : 0;
+@@ -403,12 +406,14 @@
+     wiphy_lock(primary->ieee80211_ptr->wiphy);
+     cfg80211_mlme_unregister_socket(primary->ieee80211_ptr, 1); sa_query_registered = false;
+     wiphy_unlock(primary->ieee80211_ptr->wiphy);
+-    dev_close(primary); rtnl_unlock();
++    if (!nw_wifi_recovering()) dev_close(primary);
++    rtnl_unlock();
+   }
+ }
+ int nw_cfg80211_begin_attempt(void) {
+   if (!owner || !primary) return -ENOTCONN;
+   if (!radio_enabled) return -ERFKILL;
++  if (nw_wifi_recovering()) return -EBUSY;
+   if (observer.before_begin_attempt) observer.before_begin_attempt();
+   rtnl_lock(); dev_close(primary); netif_carrier_off(primary); generation++; snapshot_free(); rtnl_unlock();
+   /* Drain deferred mac80211/ath12k teardown work and RCU callbacks before
+@@ -425,6 +430,7 @@
+   if (!primary) return -ENODEV;
+   if (!enabled && observer.before_radio_stop) observer.before_radio_stop();
+   if (radio_enabled == !!enabled && (!enabled || netif_running(primary))) return 0;
++  if (nw_wifi_recovering()) { radio_enabled = !!enabled; return 0; }
+   rtnl_lock();
+   if (!enabled) { radio_enabled = false; dev_close(primary); }
+   generation++; snapshot_free();
