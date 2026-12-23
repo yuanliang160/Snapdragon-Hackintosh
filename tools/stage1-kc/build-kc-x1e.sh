@@ -744,24 +744,37 @@ gpu_svc_obj = gpu_probe_out / "X1EAdrenoService.o"
 gpu_fw_c = gpu_probe_out / "gen70500_fw_blobs.c"
 gpu_fw_obj = gpu_probe_out / "gen70500_fw_blobs.o"
 
-# Generate build-time firmware blobs from local /lib/firmware (never committed to git)
+# Generate build-time firmware blobs from local /lib/firmware (never committed to git).
+# Supports Ubuntu/Fedora zstd-compressed firmware (*.zst) transparently and fails hard on 0-byte blobs.
+def read_firmware_blob(fpath: Path) -> bytes:
+    if fpath.is_file():
+        return fpath.read_bytes()
+    zst = fpath.with_name(fpath.name + ".zst")
+    if zst.is_file():
+        try:
+            from compression import zstd as _py_zstd
+            return _py_zstd.decompress(zst.read_bytes())
+        except ImportError:
+            return subprocess.check_output(["zstd", "-dc", str(zst)])
+    raise SystemExit(f"ERROR: required GPU firmware missing: {fpath} (also checked {zst})")
+
 fw_specs = [
     ("x1e_gmu_fw", Path("/lib/firmware/qcom/gen70500_gmu.bin")),
     ("x1e_sqe_fw", Path("/lib/firmware/qcom/gen70500_sqe.fw")),
     ("x1e_zap_fw", Path("/lib/firmware/qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn")),
 ]
-if not gpu_fw_c.exists():
+need_fw_regen = (not gpu_fw_c.exists()) or ("_size = 0u;" in gpu_fw_c.read_text())
+if need_fw_regen:
     parts = ["#include <stdint.h>\n"]
     for sym, fpath in fw_specs:
-        raw = fpath.read_bytes() if fpath.is_file() else b""
+        raw = read_firmware_blob(fpath)
+        if not raw:
+            raise SystemExit(f"ERROR: GPU firmware is empty (0 bytes): {fpath}")
         parts.append(f"const uint32_t {sym}_size = {len(raw)}u;\n")
         parts.append(f"const uint8_t {sym}[] = {{\n")
-        if raw:
-            for i in range(0, len(raw), 16):
-                chunk = raw[i:i+16]
-                parts.append("  " + ",".join(f"0x{b:02x}" for b in chunk) + ",\n")
-        else:
-            parts.append("  0x00\n")
+        for i in range(0, len(raw), 16):
+            chunk = raw[i:i+16]
+            parts.append("  " + ",".join(f"0x{b:02x}" for b in chunk) + ",\n")
         parts.append("};\n")
     gpu_fw_c.write_text("".join(parts))
 

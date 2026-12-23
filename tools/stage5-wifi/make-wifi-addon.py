@@ -17,6 +17,7 @@
 #                 exposed through sysctl. The lab ESP then holds the key in plain text: delete the file when done.
 import argparse
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,6 +25,19 @@ FILES = ("amss.bin", "m3.bin", "board-2.bin")
 BT_FILES = ("hmtbtfw20.tlv", "hmtnv20.b112", "hmtnv20.bin")
 BUNDLE = ("x1e-wpa_supplicant", "org.x1e.wifi.supplicant.plist", "x1e-wifi-install.sh")
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def read_firmware(path: Path):
+    if path.is_file():
+        return path.read_bytes()
+    zst = path.with_name(path.name + ".zst")
+    if zst.is_file():
+        try:
+            from compression import zstd as _py_zstd
+            return _py_zstd.decompress(zst.read_bytes())
+        except ImportError:
+            return subprocess.check_output(["zstd", "-dc", str(zst)])
+    return None
 
 
 def main():
@@ -35,13 +49,20 @@ def main():
     ap.add_argument("--usb4-uc", action="store_true", help="include verified local build/usb4/x1e-usb4-uc.bin")
     ap.add_argument("output", type=Path)
     a = ap.parse_args()
-    blobs = [(n, (a.fw_dir / n).read_bytes()) for n in FILES]
+    blobs = []
+    for n in FILES:
+        p = a.fw_dir / n
+        data = read_firmware(p)
+        if not data:
+            raise SystemExit(f"ERROR: required Wi-Fi firmware missing or empty: {p} (also checked {p}.zst)")
+        blobs.append((n, data))
     for n in BT_FILES:
         p = a.bt_fw_dir / n
-        if p.is_file():
-            blobs.append((n, p.read_bytes()))
+        data = read_firmware(p)
+        if data:
+            blobs.append((n, data))
         else:
-            print(f"note: optional BT firmware missing: {p}")
+            print(f"note: optional BT firmware missing: {p} (also checked {p}.zst)")
     if all((a.bundle / n).is_file() for n in BUNDLE):
         blobs += [(n, (a.bundle / n).read_bytes()) for n in BUNDLE]
     else:
