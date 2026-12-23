@@ -6925,7 +6925,6 @@ static constexpr uint32_t kFormatBGRA = 'BGRA', kFormatRGhA = 'RGhA', kFormatB3A
 // while surfaces whose plane is described by the compressed accounting report one 16-line tile row (16 x the 16-pixel-aligned
 // width x 4) as their row bytes. Nothing here compresses, so both hold linear BGRA: the second form's rows are bpr / 16 apart
 // (the Metal driver views them the same way, tools/stage4-native-metal/patch-bga-linear.py).
-// (the Metal driver views them the same way, tools/stage4-native-metal/history/patch-bga-linear.py).
 static constexpr bool losslessValidBpe(uint64_t bpe)
 {
     return bpe == 4u || bpe == 1u || bpe == 1024u;
