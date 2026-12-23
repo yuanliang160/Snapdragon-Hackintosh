@@ -147,7 +147,6 @@ constexpr uint32_t kChanWidth160 = 0x0800u;
 constexpr uint32_t kChanBand6Ghz = 0x2000u;
 bool gAssocModern;
 bool gJoinPending;
-bool gDriverAvailablePosted;
 unsigned gScanCursor, gScanning, gResultsShown;
 sheng_wifi_air gAir;
 uint64_t gLinkUpMs;
@@ -1062,7 +1061,7 @@ int apple80211(bool set, apple80211req &rq)
             for (const unsigned bit : kExtraCaps)
                 out.raw[bit / 8] |= static_cast<uint8_t>(1u << (bit % 8));
         }
-        if (!__atomic_exchange_n(&gDriverAvailablePosted, true, __ATOMIC_ACQ_REL)) {
+        {
             driver_availability_event ev{};
             ev.available = 1;
             post_event(kEvDriverAvailable, &ev, sizeof ev);
@@ -1207,7 +1206,6 @@ extern "C" void x1e_a80211_driver_available(void)
 {
     driver_availability_event ev{};
     ev.available = 1;
-    __atomic_store_n(&gDriverAvailablePosted, true, __ATOMIC_RELEASE);
     post_event(kEvDriverAvailable, &ev, sizeof ev);
 }
 
