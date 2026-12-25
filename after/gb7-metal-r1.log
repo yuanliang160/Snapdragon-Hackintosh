@@ -1,0 +1,499 @@
+[NM-V2 pid=1692] base limits: filled 46 fields in 264 bytes
+Geekbench 7.1.2 : https://www.geekbench.com/
+
+Geekbench 7 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 7 Pro to enable offline use and unlock other features:
+
+  http://www.geekbench.com/app/parkdale/store
+
+Enter your Geekbench 7 Pro license using the following command line:
+
+  /Applications/Geekbench 7.app/Contents/Resources/geekbench_aarch64 --unlock 
+<email> <key>
+
+System Information
+  Operating System              macOS 27.3 (Build 26C62)
+  Model                         MacBook Pro (14-inch PROLED XDR, 2026)
+  Model ID                      Mac17,11
+  Motherboard                   Mac17,11
+
+CPU Information
+  Name                          Apple M5 Max
+  Topology                      1 Processor, 10 Cores
+  Identifier                    Apple M5 Pro
+  Cluster 1                     7 Cores
+  Cluster 2                     3 Cores
+  L1 Instruction Cache          192 KB
+  L1 Data Cache                 96.0 KB
+  L2 Cache                      12.0 MB
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm
+
+Memory Information
+  Size                          16.0 GB
+
+Metal Information
+  Device Name                   Qualcomm Adreno 740 (NativeMetal V2)
+  GPU Cores                     12
+
+
+GPU
+  Running Background Blur
+[NM-V2 pid=1692] MTLCompiler init path=/System/Library/PrivateFrameworks/MTLCompiler.framework/MTLCompiler service=0x7cfec05960 build=0x23a8b7394
+8 warnings generated.
+[NM-V2 pid=1692] newLibraryWithSource warnings (in-process MTLCompiler): program_source:74:22: warning: comparison of integers of different signs: 'uint' (aka 'unsigned int') and 'const int' [-Wsign-compare]
+  for (uint i = 0; i < num_sub_matrices; i++) {
+                   ~ ^ ~~~~~~~~~~~~~~~~
+program_source:95
+[NM-V2 pid=1692] newComputePSO fn=bilinear_rgba fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] submit #1 rc=0 fence=21083 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #2 rc=0 fence=21084 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #3 rc=0 fence=21085 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #4 rc=0 fence=21086 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #5 rc=0 fence=21087 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #6 rc=0 fence=21088 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #7 rc=0 fence=21089 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #8 rc=0 fence=21090 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #9 rc=0 fence=21091 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #10 rc=0 fence=21092 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #11 rc=0 fence=21093 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #12 rc=0 fence=21094 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #13 rc=0 fence=21095 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #14 rc=0 fence=21096 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #15 rc=0 fence=21097 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] submit #16 rc=0 fence=21098 draws=0 dispatches=5 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1692] newComputePSO fn=import_image_rgba_to_rgb fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=export_image_grayscale fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=bilinear_grayscale fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=replace_alpha fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=composite fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=28 mtlb=152692 -> lib=0x7cff838300
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=28 mtlb=152452 -> lib=0x7cff838780
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv_3x3 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv_3x3 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=depthwiseConv_3x3 tpg=(8,1,16) gaMask=0x0->0x0 regs=12->12 pvt=0->0 instr=49->47 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=MatrixMultiplyNN fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=MatrixMultiplyNN fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=MatrixMultiplyNN tpg=(16,8,1) gaMask=0x0->0x0 regs=16->16 pvt=0->0 instr=35->35 thr=0->0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=19 mtlb=111732 -> lib=0x7cff839080
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=30 mtlb=154164 -> lib=0x7cff839500
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv3d_cFirst fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv3d_cFirst fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=depthwiseConv3d_cFirst spec=64 regs=6->6 instr=25->25 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=MatrixMultiplyNN fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=MatrixMultiplyNN tpg=(32,8,1) gaMask=0x0->0x0 regs=16->16 pvt=0->0 instr=35->35 thr=0->0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv_3x3 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv_3x3 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=depthwiseConv_3x3 tpg=(8,1,16) gaMask=0x0->0x0 regs=12->12 pvt=0->0 instr=53->51 thr=1->1
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=21 mtlb=113012 -> lib=0x7cff839f80
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv_3x3 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv_3x3 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=depthwiseConv_3x3 tpg=(8,1,16) gaMask=0x0->0x0 regs=12->12 pvt=0->0 instr=51->50 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv3d_cFirst4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv3d_cFirst4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=depthwiseConv3d_cFirst4 spec=32 regs=12->12 instr=60->60 thr=1->1
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=23 mtlb=115172 -> lib=0x7cffb81440
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=15 mtlb=108916 -> lib=0x7cffb81800
+[NM-V2 pid=1692] newComputePSO fn=ndArrayPooling_1dpass_vertical_tmpOut fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayPooling_1dpass_vertical_tmpOut fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=ndArrayPooling_1dpass_vertical_tmpOut tpg=(16,16,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=37->36 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=ndArrayPooling_1dpass_vertical_tmpIn fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayPooling_1dpass_vertical_tmpIn fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=ndArrayPooling_1dpass_vertical_tmpIn tpg=(16,16,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=34->33 thr=1->1
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=18 mtlb=137524 -> lib=0x7cffb82100
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_1_4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_1_4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=NDArrayVectorMatrixMultiply_1_4 tpg=(2,256,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=41->23 thr=1->1
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=23 mtlb=114708 -> lib=0x7cffb83480
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=ndArrayIdentity tpg=(32,1,1) gaMask=0x0->0x0 regs=2->2 pvt=0->0 instr=2->2 thr=1->0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=15 mtlb=108996 -> lib=0x7cffb83840
+[NM-V2 pid=1692] newComputePSO fn=ndArrayResample fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=MatrixMultiplyNN_unaligned fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=MatrixMultiplyNN_unaligned fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=MatrixMultiplyNN_unaligned tpg=(32,8,1) gaMask=0x0->0x0 regs=16->16 pvt=0->0 instr=35->35 thr=0->0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=15 mtlb=108980 -> lib=0x7d01a64300
+[NM-V2 pid=1692] newComputePSO fn=ndArrayResample fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=15 mtlb=108980 -> lib=0x7d01a646c0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=18 mtlb=36088 -> lib=0x7d01a64780
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=reduce_stitched spec=256,144 regs=12->12 instr=55->45 thr=1->0
+[NM-V2 pid=1692] newComputePSO fn=D8F18H fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=D8F18V fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=F11H fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=F11V fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=U8P3F3H fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=U8P3F3V fnCL=0 libCL=0 psoCL=0
+  Running Face Tracking
+[NM-V2 pid=1692] newComputePSO fn=decode_anchors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=face_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=face_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=face_descriptors tpg=(128,1,1) gaMask=0x0->0x0 regs=9->9 pvt=0->0 instr=10->21 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=face_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=face_descriptors tpg=(256,1,1) gaMask=0x0->0x0 regs=9->9 pvt=0->0 instr=10->23 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=face_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=face_descriptors tpg=(512,1,1) gaMask=0x0->0x0 regs=9->9 pvt=0->0 instr=10->24 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=face_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=face_descriptors tpg=(1024,1,1) gaMask=0x0->0x0 regs=9->9 pvt=0->0 instr=10->26 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->84 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(128,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(128,8,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->84 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(256,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(256,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->84 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(512,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=apply_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=apply_filter tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->84 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=depthwiseConv3d_cFirst fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=depthwiseConv3d_cFirst spec=160 regs=6->6 instr=25->25 thr=1->1
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=25 mtlb=125236 -> lib=0x7d02b3fa80
+[NM-V2 pid=1692] newComputePSO fn=ndArrayResample fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=26 mtlb=151316 -> lib=0x7d02b3fe40
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=18 mtlb=137540 -> lib=0x7d02bb09c0
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_5_8 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_5_8 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=NDArrayVectorMatrixMultiply_5_8 tpg=(32,1,1) gaMask=0x0->0x0 regs=12->12 pvt=0->0 instr=18->17 thr=1->0
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_1_4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_1_4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=NDArrayVectorMatrixMultiply_1_4 tpg=(32,1,1) gaMask=0x0->0x0 regs=6->12 pvt=0->0 instr=11->11 thr=1->0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=15 mtlb=108852 -> lib=0x7d02bb3480
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=reduce_stitched spec=12800 regs=6->12 instr=26->17 thr=1->0
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=reduce_stitched spec=3200 regs=6->12 instr=22->15 thr=1->0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=15 mtlb=108724 -> lib=0x7d02c05140
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=ndArrayIdentity tpg=(4,16,1) gaMask=0x0->0x0 regs=6->8 pvt=0->0 instr=6->6 thr=1->0
+[NM-V2 pid=1692] newComputePSO fn=reduce_stitched fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=reduce_stitched spec=800 regs=6->12 instr=22->15 thr=1->0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+  Running Super Resolution
+[NM-V2 pid=1692] newComputePSO fn=import_image_rgba_to_rgb_zero_to_one fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=add_inference_output fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=aggregate_inference_outputs fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=22 mtlb=146212 -> lib=0x7cff58d5c0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=26 mtlb=154500 -> lib=0x7cff58dc80
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=21 mtlb=113332 -> lib=0x7cff58ea00
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=23 mtlb=115172 -> lib=0x7cff8258c0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=24 mtlb=150708 -> lib=0x7cff826100
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=26 mtlb=155844 -> lib=0x7cff8273c0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=ndArrayConvolution2D fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=ndArrayConvolution2D spec=1024 regs=8->8 instr=75->59 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_1_4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=NDArrayVectorMatrixMultiply_1_4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=NDArrayVectorMatrixMultiply_1_4 tpg=(32,1,1) gaMask=0x0->0x0 regs=6->11 pvt=0->0 instr=10->10 thr=1->0
+[NM-V2 pid=1692] MTLCompiler stitch (req 14) ok fns=25 mtlb=116804 -> lib=0x7d0221be40
+[NM-V2 pid=1692] newComputePSO fn=ndArrayIdentity fnCL=0 libCL=0 psoCL=0
+  Running Horizon Detection
+1 warning generated.
+[NM-V2 pid=1692] newLibraryWithSource warnings (in-process MTLCompiler): program_source:478:18: warning: comparison of integers of different signs: 'uint' (aka 'unsigned int') and 'int' [-Wsign-compare]
+    if (local_id < offset) {
+        ~~~~~~~~ ^ ~~~~~~
+
+[NM-V2 pid=1692] newComputePSO fn=grayscale fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=blur_gray fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=blur_gray spec=1 regs=6->6 instr=15->10 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=gradient fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=canny_nonmax_suppression fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=hysteresis fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=edge_map fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=hough_scores fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(128,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(128,8,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(256,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(256,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(512,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=hough_lines fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=hough_lines tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=image_rotate fnCL=0 libCL=0 psoCL=0
+  Running Photo Filter
+[NM-V2 pid=1692] newComputePSO fn=pixel_filter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=blend fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=calculate_gray_color fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=find_min_and_max fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=find_min_and_max fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=find_min_and_max tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=9->25 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=find_min_and_max fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=find_min_and_max tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=9->28 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=find_min_and_max fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=find_min_and_max tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=9->32 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=find_min_and_max fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=find_min_and_max tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=9->34 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=normalize_color_histogram fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=manual_normalization fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=kNx1RGBA6X1Yf fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=kNx1RGBA6X1Yf fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=kNx1RGBA6X1Yf tpg=(2,64,1) gaMask=0x0->0x0 regs=24->24 pvt=0->0 instr=37->37 thr=0->0
+[NM-V2 pid=1692] newComputePSO fn=k1xNRGBA1X6Yf fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=k1xNRGBA1X6Yf fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=k1xNRGBA1X6Yf tpg=(64,4,1) gaMask=0x0->0x0 regs=24->24 pvt=0->0 instr=38->38 thr=0->0
+[NM-V2 pid=1692] newComputePSO fn=laplacian_rgba2x2 fnCL=0 libCL=0 psoCL=0
+  Running Video Filter
+6 warnings generated.
+[NM-V2 pid=1692] newLibraryWithSource warnings (in-process MTLCompiler): program_source:45:46: warning: left operand of comma operator has no effect [-Wunused-value]
+  const float4 lut_min = (float4)(lut_range[0], lut_range[1], lut_range[2], 0.0f);
+                                  ~~~~~~~~~ ~^
+program_source:45
+[NM-V2 pid=1692] newComputePSO fn=color_look_up_tetrahedral fnCL=0 libCL=0 psoCL=0
+  Running RAW
+[NM-V2 pid=1692] newComputePSO fn=raw_process fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(128,1,1) gaMask=0x0->0x0 regs=5->6 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(128,2,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(128,4,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(128,8,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(256,1,1) gaMask=0x0->0x0 regs=5->6 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(256,2,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(256,4,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(512,1,1) gaMask=0x0->0x0 regs=5->6 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(512,2,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=build_histograms fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=build_histograms tpg=(1024,1,1) gaMask=0x0->0x0 regs=5->6 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=find_max_brightness fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=correct_brightness fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=quantize fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=F13H fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=F13V fnCL=0 libCL=0 psoCL=0
+  Running Feature Matching
+2 warnings generated.
+[NM-V2 pid=1692] newLibraryWithSource warnings (in-process MTLCompiler): program_source:773:30: warning: comparison of integers of different signs: 'unsigned int' and 'const int' [-Wsign-compare]
+  for (unsigned int k = 2; k <= pow2_count; k *= 2) {
+                           ~ ^  ~~~~~~~~~~
+program_source:778:4
+[NM-V2 pid=1692] newComputePSO fn=gemm_non_block_size fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=normalize_image fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(128,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(128,8,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(256,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(256,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(512,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_horizontal fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_horizontal tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(128,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(128,2,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(128,4,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(128,8,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(256,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(256,2,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(256,4,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(512,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(512,2,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=convolve_vertical fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=convolve_vertical tpg=(1024,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=gradient fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=layered_gradient fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=copy_data_to_cube fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=copy_data_to_cube fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=copy_data_to_cube tpg=(0,0,0) gaMask=0x0->0x40 regs=2->3 pvt=0->0 instr=4->5 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=scale_pyramid fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=fast_corners fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=nonmax_suppression fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=compute_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=compute_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=compute_keypoints spec=7 regs=6->6 instr=16->12 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=sort_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=sort_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=sort_keypoints tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=sort_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=sort_keypoints tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=sort_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=sort_keypoints tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=sort_keypoints fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=sort_keypoints tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=calculate_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=calculate_descriptors fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=calculate_descriptors tpg=(0,0,0) gaMask=0x0->0x20 regs=24->32 pvt=0->0 instr=116->121 thr=0->0
+[NM-V2 pid=1692] newComputePSO fn=transpose fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=gemm_non_block_size fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=gemm_non_block_size tpg=(32,4,1) gaMask=0x0->0x0 regs=8->19 pvt=0->0 instr=36->52 thr=1->0
+[NM-V2 pid=1692] newComputePSO fn=knn_match fnCL=0 libCL=0 psoCL=0
+  Running Path Tracer
+[NM-V2 pid=1692] newComputePSO fn=generate_rays fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=generate_rays fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=generate_rays spec=1920 regs=6->6 instr=24->20 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=trace_bvh fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=miss fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=clear_counter fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=hit_surface fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=hit_surface fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] UBO-DIV-SPEC fn=hit_surface spec=1920 regs=13->13 instr=73->69 thr=0->0
+[NM-V2 pid=1692] newComputePSO fn=trace_bvh_shadow fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=accumulate_direct_samples fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=resolve_radiance fnCL=0 libCL=0 psoCL=0
+  Running Particle Physics
+3 warnings generated.
+[NM-V2 pid=1692] newLibraryWithSource warnings (in-process MTLCompiler): program_source:39:27: warning: left operand of comma operator has no effect [-Wunused-value]
+  float2 force = (float2)(0.0f, 0.0f);
+                          ^~~~
+program_source:43:31: warning: comparison of integers of different signs: 'in
+[NM-V2 pid=1692] newComputePSO fn=particle fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=particle fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=particle fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=particle fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=particle fnCL=0 libCL=0 psoCL=0
+  Running Fluid Simulation
+23 warnings generated.
+[NM-V2 pid=1692] newLibraryWithSource warnings (in-process MTLCompiler): program_source:100:35: warning: comparison of integers of different signs: 'const unsigned int' and 'const constant int' [-Wsign-compare]
+  if (pixel.x >= width || pixel.y >= height) {
+                          ~~~~~~~ ^  ~~~~~~
+program_sou
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(128,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(128,8,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(256,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(256,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(512,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_dye fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_dye tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(128,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(128,8,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(256,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(256,4,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(512,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(512,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=initialize_velocities fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] CS-TPG-SPEC fn=initialize_velocities tpg=(1024,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=1692] newComputePSO fn=curl fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=vorticity fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=pressure_solver_prep fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=pressure_solver fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=gradient_subtraction fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=velocity_advection fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1692] newComputePSO fn=dye_advection fnCL=0 libCL=0 psoCL=0
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v7/gpu/0
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v7/gpu/0/claim?key=0
+
+Benchmark Summary
+  GPU Score                    21372
+

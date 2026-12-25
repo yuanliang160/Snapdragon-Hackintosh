@@ -1,0 +1,42 @@
+[NM-V2 pid=1022] base limits: filled 46 fields in 264 bytes
+[NM-V2 pid=1022] newComputePSO fn=bw_scalar fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] newComputePSO fn=bw_vec4 fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] newComputePSO fn=alu_fp32_fma fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] newComputePSO fn=alu_fp16_fma fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] newComputePSO fn=small_noop fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] newComputePSO fn=gemm_tiled fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] submit #1 rc=0 fence=3877 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #2 rc=0 fence=3878 draws=0 dispatches=16 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #3 rc=0 fence=3879 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #4 rc=0 fence=3880 draws=0 dispatches=16 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] newComputePSO fn=alu_fp32_fma fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] CS-TPG-SPEC fn=alu_fp32_fma tpg=(256,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=5->5 thr=1->1
+[NM-V2 pid=1022] submit #5 rc=0 fence=3881 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #6 rc=0 fence=3882 draws=0 dispatches=8 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] newComputePSO fn=alu_fp16_fma fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] CS-TPG-SPEC fn=alu_fp16_fma tpg=(256,1,1) gaMask=0x0->0x0 regs=2->2 pvt=0->0 instr=5->5 thr=1->1
+[NM-V2 pid=1022] submit #7 rc=0 fence=3883 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #8 rc=0 fence=3884 draws=0 dispatches=8 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] newComputePSO fn=small_noop fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=1022] CS-TPG-SPEC fn=small_noop tpg=(64,1,1) gaMask=0x0->0x0 regs=1->1 pvt=0->0 instr=1->1 thr=1->0
+[NM-V2 pid=1022] submit #9 rc=0 fence=3885 draws=0 dispatches=500 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #10 rc=0 fence=3886 draws=0 dispatches=500 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #11 rc=0 fence=3887 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #12 rc=0 fence=3888 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #13 rc=0 fence=3889 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #14 rc=0 fence=3890 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #15 rc=0 fence=3891 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=1022] submit #16 rc=0 fence=3892 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+METAL_DEVICE: name="Qualcomm Adreno 740 (NativeMetal V2)" maxWS=3.00GiB maxBuf=1024.00MiB tgMem=32KiB unified=1
+OPENCL_GPU: name="Qualcomm Adreno 740 (NativeMetal V2)" CU=8 freq=1000MHz globalMem=3.00GiB maxAlloc=0.25GiB localMem=32KiB maxWG=256
+PSO_WIDTHS: bw_scalar=(tew=128,max=1024) bw_vec4=(tew=128,max=1024) fp32=(tew=128,max=1024) gemm=(tew=128,max=1024)
+BENCH_BW_SCALAR: 73.49 GB/s (29.22 ms for 16 x 128MB)
+BENCH_BW_VEC4: 74.20 GB/s (28.94 ms for 16 x 128MB)
+BENCH_ALU_FP32: 1.147 TFLOPS (59.91 ms)
+BENCH_ALU_FP16: 1.219 TFLOPS (56.37 ms)
+BENCH_DISPATCH_RAW_500: 1.25 ms (2.49 us/dispatch)
+BENCH_DISPATCH_INDEP_500: 1.43 ms (2.86 us/dispatch)
+BENCH_SUBMIT_SYNC_100: 4.48 ms (44.77 us/submit)
+BENCH_SGEMM_1024: 97.34 GFLOPS (220.62 ms for 10 reps, C[0]=107.52)
+BENCH_BLUR3K_6PASS: avg=1.13 ms p50=1.12 ms p95=1.26 ms max=1.28 ms (eq 884.7 FPS)
+  [Telemetry BLUR3K_6PASS] gmem_pass=180 sysmem_pass=0 ubwc_pass=180 gmem_fused=0 cache_clean=0(0B) inline_sub=30 queued_sub=0

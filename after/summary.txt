@@ -1,0 +1,27 @@
+## microbench dcvs (3-run median)
+  BW_SCALAR: median=66.39 runs=[66.37, 69.52, 66.39] sample="66.39 GB/s (32.34 ms for 16 x 128MB)"
+  BW_VEC4: median=73.79 runs=[73.34, 73.87, 73.79] sample="73.79 GB/s (29.10 ms for 16 x 128MB)"
+  ALU_FP32: median=1.147 runs=[1.15, 1.15, 1.15] sample="1.147 TFLOPS (59.92 ms)"
+  ALU_FP16: median=1.219 runs=[1.22, 1.22, 1.22] sample="1.219 TFLOPS (56.39 ms)"
+  DISPATCH_RAW_500: median=1.9 runs=[1.55, 1.96, 1.9] sample="1.90 ms (3.80 us/dispatch)"
+  DISPATCH_INDEP_500: median=2.22 runs=[1.44, 2.27, 2.22] sample="2.22 ms (4.43 us/dispatch)"
+  SUBMIT_SYNC_100: median=6.68 runs=[4.57, 6.68, 7.18] sample="7.18 ms (71.75 us/submit)"
+  SGEMM_1024: median=97.34 runs=[97.35, 97.34, 97.33] sample="97.33 GFLOPS (220.63 ms for 10 reps, C[0]=107.52)"
+  BLUR3K_6PASS: median=1.12 runs=[1.12, 1.11, 1.13] sample="avg=1.13 ms p50=1.11 ms p95=1.24 ms max=1.24 ms (eq 886.4 FPS)"
+## microbench opp11 (3-run median)
+  BW_SCALAR: median=73.95 runs=[74.04, 73.95, 72.73] sample="72.73 GB/s (29.52 ms for 16 x 128MB)"
+  BW_VEC4: median=73.91 runs=[73.98, 73.91, 73.79] sample="73.79 GB/s (29.10 ms for 16 x 128MB)"
+  ALU_FP32: median=1.147 runs=[1.15, 1.15, 1.15] sample="1.147 TFLOPS (59.93 ms)"
+  ALU_FP16: median=1.219 runs=[1.22, 1.22, 1.22] sample="1.219 TFLOPS (56.38 ms)"
+  DISPATCH_RAW_500: median=1.99 runs=[2.05, 1.99, 1.96] sample="1.96 ms (3.92 us/dispatch)"
+  DISPATCH_INDEP_500: median=2.18 runs=[2.13, 2.22, 2.18] sample="2.18 ms (4.35 us/dispatch)"
+  SUBMIT_SYNC_100: median=6.57 runs=[3.61, 6.57, 7.69] sample="7.69 ms (76.88 us/submit)"
+  SGEMM_1024: median=97.34 runs=[97.32, 97.34, 97.34] sample="97.34 GFLOPS (220.62 ms for 10 reps, C[0]=107.52)"
+  BLUR3K_6PASS: median=1.12 runs=[1.12, 1.12, 1.12] sample="avg=1.12 ms p50=1.11 ms p95=1.24 ms max=1.29 ms (eq 888.9 FPS)"
+## pixels: r1=0, r2=0, r3=0
+## safari r1: frames=1347 avg_fps=90.003 p99_ms=11.12 1pct_low_fps=89.928 over16=0.000%
+## safari r2: frames=1347 avg_fps=89.990 p99_ms=11.12 1pct_low_fps=89.933 over16=0.000%
+## safari r3: frames=1347 avg_fps=89.990 p99_ms=11.12 1pct_low_fps=89.935 over16=0.000%
+## gb7 cpu: single median=2225 runs=[2227, 2225, 2215]; multi median=14760 runs=[14747, 14760, 14846]
+## gb7 metal: median=21232 runs=[21372, 21220, 21232]
+## gb7 opencl: median=15817 runs=[15750, 15821, 15817]

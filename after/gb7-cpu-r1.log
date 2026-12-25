@@ -1,0 +1,80 @@
+[NM-V2 pid=1578] base limits: filled 46 fields in 264 bytes
+Geekbench 7.1.2 : https://www.geekbench.com/
+
+Geekbench 7 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 7 Pro to enable offline use and unlock other features:
+
+  http://www.geekbench.com/app/parkdale/store
+
+Enter your Geekbench 7 Pro license using the following command line:
+
+  /Applications/Geekbench 7.app/Contents/Resources/geekbench_aarch64 --unlock 
+<email> <key>
+
+System Information
+  Operating System              macOS 27.3 (Build 26C62)
+  Model                         MacBook Pro (14-inch PROLED XDR, 2026)
+  Model ID                      Mac17,11
+  Motherboard                   Mac17,11
+
+CPU Information
+  Name                          Apple M5 Max
+  Topology                      1 Processor, 10 Cores
+  Identifier                    Apple M5 Pro
+  Cluster 1                     7 Cores
+  Cluster 2                     3 Cores
+  L1 Instruction Cache          192 KB
+  L1 Data Cache                 96.0 KB
+  L2 Cache                      12.0 MB
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm
+
+Memory Information
+  Size                          16.0 GB
+
+
+Single-Core
+  Running File Compression
+  Running Navigation
+  Running HTML5 Browser
+  Running PDF Viewer
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running HDR
+  Running Photo Editor
+  Running Ray Tracer
+  Running Structure from Motion
+  Running Game Physics
+  Running Video Encoder
+  Running Audio Encoder
+  Running Video Player
+
+Multi-Core
+  Running File Compression
+  Running Photo Library
+  Running Clang
+  Running Text Processing
+  Running Asset Compression
+  Running HDR
+  Running Photo Editor
+  Running Ray Tracer
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v7/cpu/0
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v7/cpu/0/claim?key=0
+
+Benchmark Summary
+  Single-Core Score             2227
+  Multi-Core Score             14747
+

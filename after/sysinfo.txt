@@ -1,0 +1,113 @@
+=== Kernel & Boot Args ===
+Darwin localhost 25.5.0 Darwin Kernel Version 25.5.0: Wed Dec 23 05:48:28 PM CST 2026; <builder>:obj/DEVELOPMENT_ARM64_BCM2837 arm64
+-v vc-text=1 cpus=10 sheng-smp=1 rootauth=0 amfi_get_out_of_my_way=1 lp-sip0=2287 droidvm-display-hz=90 droidvm-timebase-hz=24000000 ca-free-wakeup=1 ca-triple-buffer=1 x1e-panic-wait=25 x1e-boot-wdog=300 k27-deny-exec=/usr/libexec/mobileactivationd,/usr/libexec/ospredictiond,/usr/libexec/dasd x1e-native-metal=1 x1e-fb-bgra=1 x1e-gpu-irq=1 x1e-gpu-dcvs=1 x1e-dpu-irq=2 x1e-ets=1 x1e-dpu-flip=2 x1e-scale=1 x1e-gpu-va-gib=4 x1e-wifi-aj=0 x1e-wifi-irq=1 x1e-bt=4 x1e-dpu-90hz=2 x1e-relbuf-info=1 x1e-surface-fence=1 x1e-gpu-preempt=3 x1e-hid-irq=2 x1e-cpufreq=3 x1e-memlat=1 x1e-batt=1 x1e-qrtr-probe=1 x1e-backlight=1 x1e-dpu-pcc=1 x1e-dpu-10bit=1 x1e-ssbs=1 x1e-gpu-cboost=11 x1e-gpu-2m-pages=1 x1e-ddr-bw-floor=1 x1e-ext=2 x1e-gpu-dcvs-min=2 x1e-gpu-dcvs-swap-opp=6 x1e-gpu-bw-fix=1 x1e-gpu-llcc=1 x1e-gpu-pt-wb=1 x1e-gpu-actlr=0x303 x1e-dp-auto=3 x1e-awdl=1 x1e-bt-coex=1 x1e-awdl-dp=4 x1e-gpu-anim-opp=10 x1e-typec-pan=3 x1e-adsp-pas=2 x1e-audio=3 x1e-touch-native=2 x1e-camera=3 x1e-dp-ltopts=256
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+=== Battery ===
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=7602275)	80%; AC attached; not charging present: true
+=== Sysctl Knobs ===
+  debug.x1e_boot_wdog              = 0
+  debug.x1e_gpu_opp_lock           = 0
+  debug.x1e_gpu_dcvs_swap_opp      = 6
+  debug.x1e_gpu_2m_pages           = 1
+  debug.x1e_gpu_llcc               = 1
+  debug.x1e_ddr_bw_floor           = 1
+  debug.x1e_gpu_slumber            = 0
+  debug.x1e_ec_fan                 = 2818
+  debug.x1e_sleep_enable           = 0
+  debug.x1e_sleep_max              = 0
+  debug.x1e_ftrace_enable          = 0
+=== NativeAdrenoGpuPublished ===
+    |   "X1EGpuScanoutUbwc" = "en=0 active=0 binds=0 unbinds=0 lookups=0 hits=0"
+    |   "X1EGpuGxPowered" = Yes
+    |   "X1EGpuLlcc" = "en=1 cntl0=0x2492500 cntl1=0x9249249"
+    |   "X1EGpuRawCompareLimit" = 0
+    |   "X1EGpuRawLedgerFull" = 0
+    |   "X1EGpuRawStateChanged" = 0
+    |   "X1EGpuIrqTotal" = 6425
+    |   "X1EGpuR1PaceMs" = 4
+    |   "X1EGpuIrqFence" = 4136
+    |   "X1EScanoutSync" = "flips=1463 known=1463 latches=1462 newW=0(<2ms 0 <8ms 0 <17ms 0 >=17ms 0 max 0us) oldW=0(<2ms 0 <8ms 0 <17ms 0 >=17ms 0)"
+    |   "X1EGpuContig2mMiB" = 0
+    |   "X1EGpuRawKicks" = 0
+    |   "X1EGpuR1Depth" = 0
+    |   "X1EGpuRawTimeoutLoaded" = 0
+    |   "X1EGpuRawAllocErrors" = 0
+    |   "X1EGpuRawErrors" = 0
+    |   "X1EGpuRawWaitFromR0" = 0
+    |   "X1EGpuRawReserve" = 0
+    |   "X1EGpuRawWaitUs" = 0
+    |   "X1EGpuIrqEnabled" = Yes
+    |   "X1EGpuIrqTimeouts" = 0
+    |   "X1EGpuRawTimeoutChased" = 0
+    |   "X1EGpuRecoverEnabled" = Yes
+    |   "X1EGpuRawChase" = 0
+    |   "X1EGpuRawExtendedSuccess" = 0
+    |   "X1EGpuResets" = 0
+    |   "X1EGpuSlumberEntries" = 0
+    |   "X1EGpuRawWaitTimeout" = 0
+    |   "X1EGpuR1PaceUs" = 0
+    |   "X1EGpuR1PacePeakUs" = 0
+    |   "X1EGpuRawBatches" = 0
+    |   "X1EGpuDcvsBusyPct" = 0
+    |   "X1EGpuOppIdx" = 2
+    |   "X1EGpuDcvsWakeBoosts" = 20
+    |   "X1EGpuR1Samples" = 2607
+    |   "X1EGpuRawEnabled" = No
+    |   "X1EGpuR1Limit" = 0
+    |   "X1EGpuRawWaitFromR1" = 0
+    |   "X1EGpuRawCompareFallback" = 0
+    |   "X1EGpuRawTimeoutProgress" = 0
+    |   "X1EGpuRawExtensions" = 0
+    |   "X1EGpuManifestSubmits" = 4132
+    |   "X1EGpuManifestFlexSubmits" = 4132
+    |   "X1EGpuPtL2Blocks" = 0
+    |   "X1EGpuBwIdx" = 2
+    |   "X1EGpuR1PaceChanged" = 0
+    |   "X1EGpuStatusPageMaps" = 24
+    |   "X1EGpuRawCompareFallbackTimeout" = 0
+    |   "X1EGpuRawTimeoutArmed" = 0
+    |   "X1EGpuRecoveryFailures" = 0
+    |   "X1EGpuStatusPageReady" = Yes
+    |   "X1EGpuR1DepthSum" = 3489
+    |   "X1EGpuR1Peak" = 4
+    |   "X1EGpuFuse" = "ok=0 raw=0x80038000 bin=7 fuseMax=11 cmdDbMax=13 ocMax=0 effMax=11 tmCap=13 contig2m=0"
+    |   "X1EGpuRawSpinLimit" = 0
+    |   "X1EGpuRawWaitOther" = 0
+    |   "X1EGpuFreqMHz" = 390
+    |   "X1EGpuRawInvalid" = 0
+    |   "X1EGpuPreempt" = "mode=3 active=1 dead=0 aperture=0x1/0 r0=1525 r1=2607 trig=2290 comp=2290 nudge=0 tmo=0 cpSw=2290 lastUs=70"
+    |   "X1EGpuSlumberWakes" = 0
+    |   "X1EGpuRawPartialOrLegacy" = 0
+    |   "X1EGpuR1PaceWaits" = 0
+    |   "X1EGpuRawSlices" = 0
+    |   "X1EGpuTlb" = "va=1 vaCalls=55 vaPages=7330 all=24 syncPolls=0 maxPoll=0 batch=1 bFlush=79 bDrain=379 bOvl=31 pend=0(0M)"
+    |   "X1EGpuRawWaitPeakUs" = 0
+    |   "X1EGpuPoisoned" = No
+    |   "X1EGpuRawChaseBudget" = 0
+    |   "X1EGpuPtPagesUsed" = 261
+    |   "X1EGpuDcvsEnabled" = Yes
+    |   "X1EGpuDcvsChanges" = 924
+    |   "X1EGpuIrqWakes" = 3200
+    |   "X1EGpuDcvsFailedVotes" = 0
+    |   "X1EGpuRecoveryEpoch" = 0
+    |   "X1EGpuR1PacePending" = 0
+    |     "X1EGpuClientVa" = {"peakMiB"=229,"sliceMiB"=4096,"boLive"=163,"mapFails"=0,"mappedBos"=163,"boPeak"=191,"peakImportedMiB"=102,"mappedMiB"=201,"boImported"=87,"boRejects"=0,"sliceBaseGiB"=4,"dumps"=0,"boLimit"=8192,"boPending"=0}
+    |     "X1EGpuClientVa" = {"peakMiB"=89,"sliceMiB"=4096,"boLive"=2,"mapFails"=0,"mappedBos"=2,"boPeak"=6,"peakImportedMiB"=87,"mappedMiB"=1,"boImported"=0,"boRejects"=0,"sliceBaseGiB"=24,"dumps"=0,"boLimit"=8192,"boPending"=0}
+    |     "X1EGpuClientVa" = {"peakMiB"=24,"sliceMiB"=4096,"boLive"=9,"mapFails"=0,"mappedBos"=9,"boPeak"=56,"peakImportedMiB"=11,"mappedMiB"=6,"boImported"=4,"boRejects"=0,"sliceBaseGiB"=32,"dumps"=0,"boLimit"=8192,"boPending"=0}
+    |     "X1EGpuClientVa" = {"peakMiB"=4,"sliceMiB"=4096,"boLive"=4,"mapFails"=0,"mappedBos"=4,"boPeak"=15,"peakImportedMiB"=0,"mappedMiB"=1,"boImported"=1,"boRejects"=0,"sliceBaseGiB"=48,"dumps"=0,"boLimit"=8192,"boPending"=0}
+    |     "X1EGpuClientVa" = {"peakMiB"=97,"sliceMiB"=4096,"boLive"=76,"mapFails"=0,"mappedBos"=76,"boPeak"=76,"peakImportedMiB"=0,"mappedMiB"=97,"boImported"=0,"boRejects"=0,"sliceBaseGiB"=52,"dumps"=0,"boLimit"=8192,"boPending"=0}
+    |     "X1EGpuClientVa" = {"peakMiB"=8,"sliceMiB"=4096,"boLive"=5,"mapFails"=0,"mappedBos"=5,"boPeak"=66,"peakImportedMiB"=0,"mappedMiB"=1,"boImported"=0,"boRejects"=0,"sliceBaseGiB"=64,"dumps"=0,"boLimit"=8192,"boPending"=0}
+    |     "X1EGpuClientVa" = {"peakMiB"=3,"sliceMiB"=4096,"boLive"=7,"mapFails"=0,"mappedBos"=7,"boPeak"=9,"peakImportedMiB"=1,"mappedMiB"=2,"boImported"=2,"boRejects"=0,"sliceBaseGiB"=8,"dumps"=0,"boLimit"=8192,"boPending"=0}
+=== XnuDisplay ===
+=== Displays ===
+      Chipset Model: Apple M5 Pro
+      Metal: Supported
+          Resolution: 2944 x 1840
+          UI Looks like: 1472 x 920 @ 90.00Hz
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+=== HiDPI Modes (/tmp/list_modes if present) ===

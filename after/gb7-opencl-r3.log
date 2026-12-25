@@ -1,0 +1,520 @@
+[NM-V2 pid=2319] base limits: filled 46 fields in 264 bytes
+Geekbench 7.1.2 : https://www.geekbench.com/
+
+Geekbench 7 requires an active internet connection and automatically uploads 
+benchmark results to the Geekbench Browser.
+
+Upgrade to Geekbench 7 Pro to enable offline use and unlock other features:
+
+  http://www.geekbench.com/app/parkdale/store
+
+Enter your Geekbench 7 Pro license using the following command line:
+
+  /Applications/Geekbench 7.app/Contents/Resources/geekbench_aarch64 --unlock 
+<email> <key>
+
+System Information
+  Operating System              macOS 27.3 (Build 26C62)
+  Model                         MacBook Pro (14-inch PROLED XDR, 2026)
+  Model ID                      Mac17,11
+  Motherboard                   Mac17,11
+
+CPU Information
+  Name                          Apple M5 Max
+  Topology                      1 Processor, 10 Cores
+  Identifier                    Apple M5 Pro
+  Cluster 1                     7 Cores
+  Cluster 2                     3 Cores
+  L1 Instruction Cache          192 KB
+  L1 Data Cache                 96.0 KB
+  L2 Cache                      12.0 MB
+  Instruction Sets              neon aes sha1 sha2 neon-fp16 neon-dotprod i8mm
+
+Memory Information
+  Size                          16.0 GB
+
+OpenCL Information
+  Platform Vendor               Apple
+  Platform Name                 Apple
+  Device Vendor                 Qualcomm (NVIDIA-compat)
+  Device Name                   Qualcomm Adreno 740 (NativeMetal V2)
+  Device Driver Version         1.2 1.0
+  Maximum Frequency             1000 MHz
+  Compute Units                 8
+  Device Memory                 3.00 GB
+
+
+GPU
+  Running Background Blur
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 50815 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 51 01 00 00 b9 01 00 00 30 00 00 00 e9 01 00 00 00 00 00 00 e9 01 00 00 d8 c3 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 6/6 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b0240 _isOpenCL=1 fns=6
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 146218 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 d9 00 00 00 41 01 00 00 4a 06 00 00 8b 07 00 00 f8 00 00 00 83 08 00 00 00 00 00 00 83 08 00 00 ac 2f 02 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 31/31 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b09c0 _isOpenCL=1 fns=31
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(64,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] submit #1 rc=0 fence=82947 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(21,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] submit #2 rc=0 fence=82948 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #3 rc=0 fence=82949 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #4 rc=0 fence=82950 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #5 rc=0 fence=82951 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #6 rc=0 fence=82952 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #7 rc=0 fence=82953 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #8 rc=0 fence=82954 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #9 rc=0 fence=82955 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #10 rc=0 fence=82956 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #11 rc=0 fence=82957 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #12 rc=0 fence=82958 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #13 rc=0 fence=82959 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #14 rc=0 fence=82960 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #15 rc=0 fence=82961 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] submit #16 rc=0 fence=82962 draws=0 dispatches=1 segs=0 rp=0x0(mrt=0,lay=0)
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(32,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(24,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(16,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(4,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(2,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(9,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(3,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gemm_non_block_size_bias fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_activation_relu6 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_activation_linear fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_add fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gemm_block_size_bias fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_global_average_pooling_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_activation_relu fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_resize_bilinear fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_3 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_activation_softmax fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gemm_non_block_size_bias fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_gemm_non_block_size_bias tpg=(32,4,1) gaMask=0x0->0x0 regs=8->24 pvt=0->0 instr=50->64 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=32 regs=6->4 instr=14->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=32 regs=6->5 instr=14->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=32 regs=6->4 instr=14->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=96 regs=6->6 instr=14->10 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=144 regs=6->6 instr=14->10 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gemm_block_size_bias fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_gemm_block_size_bias tpg=(32,4,1) gaMask=0x0->0x0 regs=12->24 pvt=512->0 instr=29->41 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=192 regs=6->6 instr=14->10 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=384 regs=6->6 instr=14->10 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=576 regs=6->6 instr=14->10 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depthwise_convolution_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_depthwise_convolution_2d spec=960 regs=6->6 instr=14->11 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_global_average_pooling_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_global_average_pooling_2d spec=320 regs=2->2 instr=7->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_resize_bilinear fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_resize_bilinear spec=18,256 regs=6->6 instr=19->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_3 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_concat_axis_3 spec=256 regs=6->3 instr=9->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_resize_bilinear fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_resize_bilinear spec=144,21 regs=6->6 instr=19->10 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_activation_softmax fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_activation_softmax tpg=(32,1,1) gaMask=0x0->0x0 regs=6->10 pvt=0->0 instr=15->15 thr=1->0
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 13111 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 75 00 00 00 dd 00 00 00 10 00 00 00 ed 00 00 00 00 00 00 00 ed 00 00 00 f8 31 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 2/2 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058fc9c0 _isOpenCL=1 fns=2
+[NM-V2 pid=2319] newComputePSO fn=__entry_bilinear_rgba fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 146218 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 d9 00 00 00 41 01 00 00 4a 06 00 00 8b 07 00 00 f8 00 00 00 83 08 00 00 00 00 00 00 83 08 00 00 ac 2f 02 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 31/31 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058fd5c0 _isOpenCL=1 fns=31
+[NM-V2 pid=2319] newComputePSO fn=__entry_import_image_rgba_to_rgb fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 84645 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 94 02 00 00 fc 02 00 00 c2 02 00 00 be 05 00 00 68 00 00 00 26 06 00 00 00 00 00 00 26 06 00 00 14 43 01 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 13/13 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058fd440 _isOpenCL=1 fns=13
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal_wide fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical_wide fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_export_image_grayscale fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_bilinear_grayscale fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_replace_alpha fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_composite fnCL=0 libCL=0 psoCL=1
+  Running Face Tracking
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 50815 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 51 01 00 00 b9 01 00 00 30 00 00 00 e9 01 00 00 00 00 00 00 e9 01 00 00 d8 c3 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 6/6 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058ff840 _isOpenCL=1 fns=6
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 146218 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 d9 00 00 00 41 01 00 00 4a 06 00 00 8b 07 00 00 f8 00 00 00 83 08 00 00 00 00 00 00 83 08 00 00 ac 2f 02 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 31/31 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x780589e640 _isOpenCL=1 fns=31
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(8,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(20,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_pad fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_activation_softmax_stride_2 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_nearest_neighbor fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_1 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pad fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_pad spec=321,96 regs=6->6 instr=16->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pad fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_pad spec=161,144 regs=6->6 instr=16->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pad fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_pad spec=81,192 regs=6->6 instr=16->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pad fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_pad spec=41,576 regs=6->6 instr=16->9 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches_padding spec=1,1,1280,192,1,64 regs=6->6 instr=27->6 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches_padding spec=1,1,320,48,1,16 regs=6->6 instr=27->6 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_3 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_concat_axis_3 spec=32 regs=6->3 instr=9->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_3 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_concat_axis_3 spec=16 regs=6->3 instr=9->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches spec=1280,64,1,64 regs=6->5 instr=25->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_nearest_neighbor fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_nearest_neighbor spec=64 regs=6->3 instr=9->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches_padding spec=1,1,2560,192,1,64 regs=6->6 instr=27->6 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches_padding spec=1,1,640,48,1,16 regs=6->6 instr=27->6 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches spec=2560,64,1,64 regs=6->5 instr=25->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches_padding spec=1,1,5120,192,1,64 regs=6->6 instr=27->6 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches_padding spec=1,1,1280,48,1,16 regs=6->6 instr=27->6 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_build_patches spec=5120,64,1,64 regs=6->5 instr=25->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_1 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_concat_axis_1 spec=12800 regs=6->4 instr=9->5 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_1 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_concat_axis_1 spec=3200 regs=6->4 instr=9->5 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_1 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] UBO-DIV-SPEC fn=__entry_concat_axis_1 spec=800 regs=6->4 instr=9->5 thr=1->1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 146218 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 d9 00 00 00 41 01 00 00 4a 06 00 00 8b 07 00 00 f8 00 00 00 83 08 00 00 00 00 00 00 83 08 00 00 ac 2f 02 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 31/31 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x780595ae80 _isOpenCL=1 fns=31
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 26839 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 a5 00 00 00 0d 01 00 00 18 00 00 00 25 01 00 00 00 00 00 00 25 01 00 00 4c 67 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 3/3 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x780595b3c0 _isOpenCL=1 fns=3
+[NM-V2 pid=2319] newComputePSO fn=__entry_decode_anchors fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_face_descriptors fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_apply_filter fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(1,1,1) gaMask=0x0->0x0 regs=3->1 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(14,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_face_descriptors fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_face_descriptors tpg=(128,1,1) gaMask=0x0->0x0 regs=9->9 pvt=0->0 instr=10->21 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_face_descriptors fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_face_descriptors tpg=(256,1,1) gaMask=0x0->0x0 regs=9->9 pvt=0->0 instr=10->23 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_apply_filter fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_apply_filter tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->82 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_apply_filter fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_apply_filter tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->86 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_apply_filter fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_apply_filter tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=85->82 thr=1->1
+  Running Super Resolution
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 50815 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 51 01 00 00 b9 01 00 00 30 00 00 00 e9 01 00 00 00 00 00 00 e9 01 00 00 d8 c3 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 6/6 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x7805ee1740 _isOpenCL=1 fns=6
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 146218 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 d9 00 00 00 41 01 00 00 4a 06 00 00 8b 07 00 00 f8 00 00 00 83 08 00 00 00 00 00 00 83 08 00 00 ac 2f 02 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 31/31 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x7805ee1b00 _isOpenCL=1 fns=31
+[NM-V2 pid=2319] newComputePSO fn=__entry_depth_to_space fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_logistic fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches_padding fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_concat_axis_3 fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_depth_to_space fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_patches fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 146218 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 d9 00 00 00 41 01 00 00 4a 06 00 00 8b 07 00 00 f8 00 00 00 83 08 00 00 00 00 00 00 83 08 00 00 ac 2f 02 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 31/31 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058d5d40 _isOpenCL=1 fns=31
+[NM-V2 pid=2319] newComputePSO fn=__entry_import_image_rgba_to_rgb_zero_to_one fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 11095 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 85 00 00 00 ed 00 00 00 10 00 00 00 fd 00 00 00 00 00 00 00 fd 00 00 00 f8 29 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 2/2 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058d67c0 _isOpenCL=1 fns=2
+[NM-V2 pid=2319] newComputePSO fn=__entry_add_inference_output fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_aggregate_inference_outputs fnCL=0 libCL=0 psoCL=1
+  Running Horizon Detection
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 10848 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 cb 01 00 00 33 02 00 00 6c 00 00 00 9f 02 00 00 10 00 00 00 af 02 00 00 00 00 00 00 af 02 00 00 68 27 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 2/2 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78058fc9c0 _isOpenCL=1 fns=2
+[NM-V2 pid=2319] newComputePSO fn=__entry_grayscale fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 45998 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 7d 00 00 00 e5 00 00 00 92 01 00 00 77 02 00 00 40 00 00 00 b7 02 00 00 00 00 00 00 b7 02 00 00 30 b0 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 8/8 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78053f09c0 _isOpenCL=1 fns=8
+[NM-V2 pid=2319] newComputePSO fn=__entry_blur_gray fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gradient fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_canny_nonmax_suppression fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hysteresis fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_edge_map fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hough_scores fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hough_lines fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_image_rotate fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_blur_gray fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_blur_gray fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_blur_gray fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hough_lines fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_hough_lines tpg=(128,1,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=8->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hough_lines fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_hough_lines tpg=(128,2,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hough_lines fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_hough_lines tpg=(256,1,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=8->7 thr=1->1
+  Running Photo Filter
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 84645 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 94 02 00 00 fc 02 00 00 c2 02 00 00 be 05 00 00 68 00 00 00 26 06 00 00 00 00 00 00 26 06 00 00 14 43 01 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 13/13 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78059586c0 _isOpenCL=1 fns=13
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pixel_filter fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_blend fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_calculate_gray_color fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_find_min_and_max fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_normalize_color_histogram fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_manual_normalization fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(19,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(15,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=12->12 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=12->12 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=12->12 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_2d tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=14->14 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_2d tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=14->14 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_2d fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_2d tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=14->14 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_find_min_and_max fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_find_min_and_max tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=9->25 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_find_min_and_max fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_find_min_and_max tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=9->28 thr=1->1
+  Running Video Filter
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 18313 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 86 00 00 00 ee 00 00 00 10 00 00 00 fe 00 00 00 00 00 00 00 fe 00 00 00 28 46 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 2/2 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b3840 _isOpenCL=1 fns=2
+[NM-V2 pid=2319] newComputePSO fn=__entry_color_look_up_tetrahedral fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(64,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(6,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+  Running RAW
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 35479 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 0d 01 00 00 75 01 00 00 28 00 00 00 9d 01 00 00 00 00 00 00 9d 01 00 00 64 88 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 5/5 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b3b40 _isOpenCL=1 fns=5
+[NM-V2 pid=2319] newComputePSO fn=__entry_raw_process fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_histograms fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_find_max_brightness fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_correct_brightness fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 84645 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 94 02 00 00 fc 02 00 00 c2 02 00 00 be 05 00 00 68 00 00 00 26 06 00 00 00 00 00 00 26 06 00 00 14 43 01 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 13/13 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b1d40 _isOpenCL=1 fns=13
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_quantize fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(3,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(9,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(13,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(1,1,1) gaMask=0x0->0x0 regs=3->1 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_histograms fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_build_histograms tpg=(128,1,1) gaMask=0x0->0x0 regs=5->6 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_histograms fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_build_histograms tpg=(128,2,1) gaMask=0x0->0x0 regs=5->5 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_build_histograms fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_build_histograms tpg=(256,1,1) gaMask=0x0->0x0 regs=5->6 pvt=0->0 instr=6->5 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=12->12 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=12->12 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=12->12 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+  Running Feature Matching
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 83625 bytes: 01 00 00 00 00 00 00 00 68 00 00 00 fe 01 00 00 66 02 00 00 df 02 00 00 45 05 00 00 70 00 00 00 b5 05 00 00 00 00 00 00 b5 05 00 00 88 3f 01 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 14/14 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b1a40 _isOpenCL=1 fns=14
+[NM-V2 pid=2319] newComputePSO fn=__entry_normalize_image fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gradient fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_layered_gradient fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_copy_data_to_cube fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_scale_pyramid fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_fast_corners fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_nonmax_suppression fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_compute_keypoints fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_sort_keypoints fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_calculate_descriptors fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_transpose fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 50815 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 51 01 00 00 b9 01 00 00 30 00 00 00 e9 01 00 00 00 00 00 00 e9 01 00 00 d8 c3 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 6/6 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x780595ba80 _isOpenCL=1 fns=6
+[NM-V2 pid=2319] newComputePSO fn=__entry_gemm_non_block_size fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_knn_match fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(50,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(5,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(7,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(21,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(27,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_horizontal fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_horizontal tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=7->7 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(128,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(128,2,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_convolve_vertical fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_convolve_vertical tpg=(256,1,1) gaMask=0x0->0x0 regs=3->3 pvt=0->0 instr=4->4 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_copy_data_to_cube fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_copy_data_to_cube tpg=(0,0,0) gaMask=0x0->0x40 regs=2->3 pvt=0->0 instr=4->5 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_compute_keypoints fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_sort_keypoints fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_sort_keypoints tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_sort_keypoints fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_sort_keypoints tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_calculate_descriptors fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_calculate_descriptors tpg=(0,0,0) gaMask=0x0->0x20 regs=24->24 pvt=0->0 instr=116->122 thr=0->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_gemm_non_block_size fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_gemm_non_block_size tpg=(32,4,1) gaMask=0x0->0x0 regs=8->24 pvt=0->0 instr=35->49 thr=1->0
+  Running Path Tracer
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 76395 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 9f 01 00 00 07 02 00 00 40 00 00 00 47 02 00 00 00 00 00 00 47 02 00 00 50 27 01 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 8/8 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x7805ee06c0 _isOpenCL=1 fns=8
+[NM-V2 pid=2319] newComputePSO fn=__entry_generate_rays fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_trace_bvh fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_miss fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_clear_counter fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hit_surface fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_trace_bvh_shadow fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_accumulate_direct_samples fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_resolve_radiance fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(24,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(16,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(4,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_generate_rays fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_hit_surface fnCL=0 libCL=0 psoCL=1
+  Running Particle Physics
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 7967 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 39 00 00 00 a1 00 00 00 08 00 00 00 a9 00 00 00 00 00 00 00 a9 00 00 00 44 1e 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 1/1 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x78051b1a40 _isOpenCL=1 fns=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_particle fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_particle fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_particle tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=11->15 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_particle fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_particle tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=11->15 thr=1->1
+  Running Fluid Simulation
+[NM-V2 pid=2319] newLibraryWithSource: non-MSL sourceLanguage=1 -> bypass in-process (use XPC cl2Metal)
+[NM-V2 pid=2319] extract_air_mtlb: no MTLB header in 54075 bytes: 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68 00 00 00 df 01 00 00 47 02 00 00 48 00 00 00 8f 02 00 00 00 00 00 00 8f 02 00 00 b4 cf 00 00 
+[NM-V2 pid=2319] newLibraryWithSource:: wrapped 9/9 Apple library functions via per-function bitcodeData
+[NM-V2 pid=2319] adopt_compile_options: lib=0x780595ba80 _isOpenCL=1 fns=9
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_dye fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_velocities fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_curl fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_vorticity fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pressure_solver_prep fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_pressure_solver fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_gradient_subtraction fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_velocity_advection fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=__entry_dye_advection fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(30,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=CopyInts fnCL=0 libCL=0 psoCL=0
+[NM-V2 pid=2319] CS-TPG-SPEC fn=CopyInts tpg=(15,1,1) gaMask=0x0->0x0 regs=3->2 pvt=0->0 instr=3->3 thr=1->0
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_dye fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_initialize_dye tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_dye fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_initialize_dye tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_dye fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_initialize_dye tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=13->13 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_velocities fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_initialize_velocities tpg=(128,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_velocities fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_initialize_velocities tpg=(128,2,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+[NM-V2 pid=2319] newComputePSO fn=__entry_initialize_velocities fnCL=0 libCL=0 psoCL=1
+[NM-V2 pid=2319] CS-TPG-SPEC fn=__entry_initialize_velocities tpg=(256,1,1) gaMask=0x0->0x0 regs=6->6 pvt=0->0 instr=8->8 thr=1->1
+
+
+Uploading results to the Geekbench Browser. This could take a minute or two 
+depending on the speed of your internet connection.
+
+Upload succeeded. Visit the following link and view your results online:
+
+  https://browser.geekbench.com/v7/gpu/0
+
+Visit the following link and add this result to your profile:
+
+  https://browser.geekbench.com/v7/gpu/0/claim?key=0
+
+Benchmark Summary
+  GPU Score                    15817
+

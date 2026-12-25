@@ -1,0 +1,25 @@
+| Test | Pixels | Wrong (tol=2) | Max Abs Err | Mean Abs Err | Status |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `01_solid_gradient_bgra8` | 16384 | 0 | 0 | 0.000 | PASS |
+| `02_small_iosurface_16b` | 16384 | 0 | 0 | 0.000 | PASS |
+| `03_sampler_r8_alpha` | 16384 | 0 | 1 | 0.001 | PASS |
+| `04_msaa4_resolve` | 16384 | 0 | 1 | 0.004 | PASS |
+| `05_fb_fetch_blend` | 16384 | 0 | 1 | 0.023 | PASS |
+| `06_coreimage_blur_icon` | 16384 | 0 | 1 | 0.034 | PASS |
+| `07_compute_rw_tgmem` | 16384 | 0 | 0 | 0.000 | PASS |
+| `08_blit_copy_readback` | 16384 | 0 | 0 | 0.000 | PASS |
+| `09_rgba16f_small_32x32` | 16384 | 0 | 0 | 0.000 | PASS |
+| `10_rgba16f_rt_and_blit` | 16384 | 0 | 0 | 0.000 | PASS |
+| `11_small_bgra8_16_24_32` | 16384 | 0 | 0 | 0.000 | PASS |
+| `12_rgba16f_iosurface_32x32` | 16384 | 0 | 0 | 0.000 | PASS |
+| `13_small_system_icons_composite` | 16384 | 0 | 0 | 0.000 | PASS |
+| `14_ubwc_private_b2t_bgra8_32x32` | 16384 | 0 | 0 | 0.000 | PASS |
+| `15_ubwc_private_b2t_rgba16f_32x32` | 16384 | 0 | 0 | 0.000 | PASS |
+| `16_ubwc_private_atlas_subrects` | 16384 | 0 | 0 | 0.000 | PASS |
+| `17_ubwc_private_pooled_reuse` | 16384 | 0 | 0 | 0.000 | PASS |
+| `18_nocopy_buf_b2t_private_32x32` | 16384 | 0 | 0 | 0.000 | PASS |
+| `19_rgba16f_512_atlas_replace_region` | 16384 | 0 | 0 | 0.000 | PASS |
+| `20_atlas_reuse_after_gpu_read` | 12288 | 0 | 0 | 0.000 | PASS |
+| `21_fs_prefetch_after_pso_switch` | 16384 | 0 | 0 | 0.000 | PASS |
+
+Total wrong pixels across all tests: 0
