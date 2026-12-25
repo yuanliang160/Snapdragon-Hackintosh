@@ -1,5 +1,6 @@
---- /home/yuanliang/wifi-msi-diag-backup/minimal/nw_wifi.c.minimal	2026-12-23 12:12:59.602862053 +0800
-+++ nw_wifi.c	2026-12-23 15:45:53.602135425 +0800
+diff --git a/src/nw_wifi.c b/src/nw_wifi.c
+--- a/src/nw_wifi.c
++++ b/src/nw_wifi.c
 @@ -24,6 +24,19 @@
  struct nw_wifi_stats nw_wifi_stats;
  static struct ieee80211_hw *g_hw;
@@ -20,8 +21,9 @@
  int lx_init_cfg80211_init(void);
  int lx_init_ieee80211_init(void);
  void lx_exit_cfg80211_exit(void);
---- /home/yuanliang/wifi-msi-diag-backup/minimal/nw_cfg80211_control.c.minimal	2026-12-18 21:57:40.000000000 +0800
-+++ nw_cfg80211_control.c	2026-12-23 15:45:53.602333657 +0800
+diff --git a/src/nw_cfg80211_control.c b/src/nw_cfg80211_control.c
+--- a/src/nw_cfg80211_control.c
++++ b/src/nw_cfg80211_control.c
 @@ -9,6 +9,8 @@
  #include "nw_control_endpoint.h"
  #include "nw_cfg80211_control.h"

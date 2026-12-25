@@ -31,6 +31,7 @@ AWDL_MAC_UNIT = "ath12k:mac.c"
 AWDL_RESTART = Path(__file__).with_name("ath12k_awdl_restart.py")
 AWDL_FIX = ROOT / "patches/drivers/Ath12kWifi-awdl-ba-deadline.patch"
 AWDL_SESSION = ROOT / "patches/drivers/Ath12kWifi-awdl-ba-session.patch"
+RECOVERY_GUARD = ROOT / "patches/drivers/Ath12kWifi-recovery-guard.patch"
 
 resource = subprocess.check_output([CLANG, "-print-resource-dir"], text=True).strip()
 FLAGS = [
@@ -210,12 +211,38 @@ def refresh_awdl_unit(unit):
     return 0
 
 
+def ensure_recovery_guard():
+    applied = subprocess.run(
+        ["git", "-C", str(SRC), "apply", "--reverse", "--check", str(RECOVERY_GUARD)],
+        capture_output=True,
+    )
+    if applied.returncode == 0:
+        return False
+    check = subprocess.run(
+        ["git", "-C", str(SRC), "apply", "--check", str(RECOVERY_GUARD)],
+        capture_output=True,
+        text=True,
+    )
+    if check.returncode != 0:
+        raise SystemExit(
+            "Ath12kWifi recovery guard does not apply cleanly; re-run tools/stage5-wifi/prepare-ath12k.sh --force"
+            + (f"\n{check.stderr.strip()}" if check.stderr.strip() else "")
+        )
+    subprocess.run(
+        ["git", "-C", str(SRC), "apply", "--whitespace=nowarn", str(RECOVERY_GUARD)],
+        check=True,
+    )
+    print("applied Ath12kWifi recovery guard; rebuilding all objects once")
+    return True
+
+
 def build(incremental):
+    guard_applied = ensure_recovery_guard()
     lines = [line.strip() for line in (SRC / "tools/sources.txt").read_text().splitlines()]
     jobs = [job(line) for line in lines if line and not line.startswith("#")]
     manifest = OBJ / "objects.json"
     objects = [str(dest) for _, dest, _ in jobs]
-    if incremental and manifest.is_file() and json.loads(manifest.read_text()) == objects:
+    if incremental and not guard_applied and manifest.is_file() and json.loads(manifest.read_text()) == objects:
         if all(dest.is_file() or source == SRC / AWDL_UNIT for source, dest, _ in jobs):
             return refresh_awdl_unit(AWDL_UNIT) or refresh_awdl_unit(AWDL_MAC_UNIT)
     patch_bhie_hooks()
