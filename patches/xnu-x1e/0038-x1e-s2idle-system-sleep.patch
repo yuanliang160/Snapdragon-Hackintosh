@@ -299,7 +299,7 @@ index 0000000..658630b
 +#define X1E_GWDT_CTRL_PHYS    0x1C840000ULL /* WCS/WOR/W_IIDR, matching the X1EGopDisplay watchdog */
 +#define X1E_GWDT_REFRESH_PHYS 0x1C850000ULL /* write 1 to reload */
 +
-+static volatile int x1e_sleep_on = 0;
++static volatile int x1e_sleep_on = 1;
 +static uint32_t x1e_sleep_poll_ms = 50u;
 +static volatile uint32_t x1e_sleep_max_s = 0u;
 +static uint32_t x1e_sleep_kbd_wake = 1u;
