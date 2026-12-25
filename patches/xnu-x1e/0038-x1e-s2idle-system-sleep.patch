@@ -211,12 +211,41 @@ index 4b42199..8d56ed8 100644
  
  			if (lowBatteryCondition || thermalEmergencyState) {
  				if (lowBatteryCondition) {
+diff --git i/iokit/Kernel/IOServicePM.cpp w/iokit/Kernel/IOServicePM.cpp
+--- i/iokit/Kernel/IOServicePM.cpp
++++ w/iokit/Kernel/IOServicePM.cpp
+@@ -4716,7 +4716,12 @@
+ 			}
+ 
+ 			// inform subclass policy-maker
++			// arm64e builds with clang lacking __builtin_load_member_function_pointer never detect the override
++#if defined(__arm64__) && defined(BCM2837)
++			if ((fPCDFunctionOverride || IS_ROOT_DOMAIN) && fParentsKnowState &&
++#else
+ 			if (fPCDFunctionOverride && fParentsKnowState &&
++#endif
+ 			    assertPMDriverCall(&callEntry, kIOPMDriverCallMethodChangeDone, NULL, kIOPMDriverCallNoInactiveCheck)) {
+ 				powerChangeDone(prevPowerState);
+ 				deassertPMDriverCall(&callEntry);
+@@ -4768,7 +4773,12 @@
+ 			}
+ 
+ 			// inform subclass policy-maker
++			// arm64e builds with clang lacking __builtin_load_member_function_pointer never detect the override
++#if defined(__arm64__) && defined(BCM2837)
++			if ((fPCDFunctionOverride || IS_ROOT_DOMAIN) && fParentsKnowState &&
++#else
+ 			if (fPCDFunctionOverride && fParentsKnowState &&
++#endif
+ 			    assertPMDriverCall(&callEntry, kIOPMDriverCallMethodChangeDone, NULL, kIOPMDriverCallNoInactiveCheck)) {
+ 				powerChangeDone(prevPowerState);
+ 				deassertPMDriverCall(&callEntry);
 diff --git i/osfmk/arm64/x1e_s2idle.c w/osfmk/arm64/x1e_s2idle.c
 new file mode 100644
 index 0000000..658630b
 --- /dev/null
 +++ w/osfmk/arm64/x1e_s2idle.c
-@@ -0,0 +1,896 @@
+@@ -0,0 +1,903 @@
 +/*
 + * Copyright (c) 2026 Snapdragon-X-Elite-Hackintosh Contributors. All rights reserved.
 + *
@@ -401,6 +430,13 @@ index 0000000..658630b
 +	__builtin_arm_isb(ISB_SY);
 +	val = __builtin_arm_rsr64("CNTVCT_EL0");
 +	return val;
++}
++
++static inline uint64_t
++x1e_cntfrq(void)
++{
++	uint64_t f = __builtin_arm_rsr64("CNTFRQ_EL0");
++	return (f != 0ULL) ? f : 19200000ULL;
 +}
 +
 +static inline int
@@ -774,7 +810,7 @@ index 0000000..658630b
 +static void
 +x1e_wait_pwrkey_release(bool *ipi)
 +{
-+	const uint64_t step = __builtin_arm_rsr64("CNTFRQ_EL0") / 50u; /* 20 ms */
++	const uint64_t step = x1e_cntfrq() / 50u; /* 20 ms */
 +	for (int i = 0; i < 150; i++) {
 +		if (x1e_read_pwrkey() <= 0) {
 +			return;
@@ -792,7 +828,7 @@ index 0000000..658630b
 +static int
 +x1e_s2idle_loop(uint64_t start_cnt, int lid_at_entry, int kbd_at_entry, int tpad_at_entry, bool *ipi)
 +{
-+	const uint64_t frq = __builtin_arm_rsr64("CNTFRQ_EL0");
++	const uint64_t frq = x1e_cntfrq();
 +	const uint64_t poll_ticks = (frq / 1000u) * (uint64_t)x1e_sleep_poll_ms;
 +	const uint32_t max_s = os_atomic_load(&x1e_sleep_max_s, acquire);
 +	const uint64_t limit_ticks = (uint64_t)max_s * frq;
@@ -907,7 +943,7 @@ index 0000000..658630b
 +	/* 2. Freeze interrupts on boot CPU and handshake secondary CPUs */
 +	disable_preemption();
 +	boolean_t istate = ml_set_interrupts_enabled(FALSE);
-+	const uint64_t frq = __builtin_arm_rsr64("CNTFRQ_EL0");
++	const uint64_t frq = x1e_cntfrq();
 +	if (abort_why == NULL) {
 +		x1e_park_frozen = 1u;
 +		x1e_park_signal(want);
