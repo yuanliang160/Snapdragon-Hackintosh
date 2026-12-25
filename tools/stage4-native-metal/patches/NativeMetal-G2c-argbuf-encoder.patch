@@ -1,0 +1,177 @@
+diff --git a/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm b/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm
+index b7bf099..e0debad 100644
+--- a/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm
++++ b/objc/NativeAdrenoMetalV2/NativeAdrenoMetalV2.mm
+@@ -8771,6 +8771,7 @@ @interface NMV2StructMember : MTLStructMember {
+     NSUInteger _offset;
+     MTLDataType _dataType;
+     NSUInteger _argumentIndex;
++    BOOL _argumentIndexValid;
+     NMV2StructType *_structType;
+     NMV2ArrayType *_arrayType;
+     NMV2PointerType *_pointerType;
+@@ -9184,6 +9185,8 @@ + (instancetype)_encoderWithDevice:(id<MTLDevice>)device
+                        layoutIndex:(uint32_t)layoutIndex;
+ + (instancetype)_encoderWithDevice:(id<MTLDevice>)device
+                        descriptors:(NSArray<MTLArgumentDescriptor *> *)arguments;
+++ (instancetype)_encoderWithDevice:(id<MTLDevice>)device
++                     bufferBinding:(id<MTLBufferBinding>)binding;
+ + (instancetype)_encoderWithDevice:(id<MTLDevice>)device
+                         structType:(MTLStructType *)structType
+                           sizeHint:(NSUInteger)sizeHint
+@@ -16500,6 +16503,7 @@ id typeNode(uint32_t idx, uint32_t depth) {
+                         m->_name = nm_v2_refl_cstr(sm.name, sizeof(sm.name));
+                         m->_offset = sm.offset;
+                         m->_dataType = (MTLDataType)sm.data_type;
++                        m->_argumentIndexValid = (sm.argument_index != kNone);
+                         m->_argumentIndex = (sm.argument_index == kNone) ? 0u : sm.argument_index;
+                         id child = typeNode(sm.type_idx, depth + 1u);
+                         if ([child isKindOfClass:[NMV2StructType class]]) m->_structType = child;
+@@ -17114,6 +17118,103 @@ static uint64_t nm_v2_packed_vec3_bytes(MTLDataType dt, uint64_t &outScalarAlign
+     }
+ }
+ 
++struct NMV2ArgBufBuildState {
++    std::shared_ptr<NMV2ArgBufTable> table;
++    uint64_t max_end;
++    uint64_t max_align;
++};
++
++static bool nm_v2_argbuf_add_value(NMV2ArgBufBuildState &st, MTLDataType dt, id typeObj,
++                                   uint64_t offset, uint32_t argumentIndex, bool hasArgumentIndex,
++                                   int depth);
++
++static bool nm_v2_argbuf_add_slot(NMV2ArgBufBuildState &st, uint32_t argumentIndex, uint32_t kind,
++                                  uint64_t offset, uint64_t size) {
++    if (offset > UINT32_MAX || size > UINT32_MAX - offset) return false;
++    st.table->slots.push_back(NMV2ArgBufSlotEntry{
++        argumentIndex, kind, (uint32_t)offset, (uint32_t)size, UINT32_MAX,
++    });
++    const uint64_t end = offset + size;
++    if (end > st.max_end) st.max_end = end;
++    return true;
++}
++
++static bool nm_v2_argbuf_add_struct(NMV2ArgBufBuildState &st, MTLStructType *stType,
++                                    uint64_t baseOffset, int depth) {
++    if (!stType || depth > 16) return false;
++    for (MTLStructMember *m in stType.members) {
++        if (!m) continue;
++        uint32_t index = UINT32_MAX;
++        bool hasIndex = NO;
++        if ([m isKindOfClass:[NMV2StructMember class]]) {
++            NMV2StructMember *nm = (NMV2StructMember *)m;
++            hasIndex = nm->_argumentIndexValid && nm->_argumentIndex <= UINT32_MAX;
++            if (hasIndex) index = (uint32_t)nm->_argumentIndex;
++        } else if (m.argumentIndex != NSUIntegerMax && m.argumentIndex <= UINT32_MAX) {
++            hasIndex = YES;
++            index = (uint32_t)m.argumentIndex;
++        }
++        id child = nil;
++        if (m.dataType == MTLDataTypeStruct) child = m.structType;
++        else if (m.dataType == MTLDataTypeArray) child = m.arrayType;
++        else if (m.dataType == MTLDataTypePointer) child = m.pointerType;
++        else if (m.dataType == MTLDataTypeTexture) child = m.textureReferenceType;
++        const uint64_t memberOffset = baseOffset + (uint64_t)m.offset;
++        if (m.dataType == MTLDataTypeStruct) {
++            MTLStructType *sub = (MTLStructType *)child;
++            if (!sub) return false;
++            if (!nm_v2_argbuf_add_struct(st, sub, memberOffset, depth + 1)) return false;
++        } else if (!nm_v2_argbuf_add_value(st, m.dataType, child, memberOffset, index, hasIndex, depth + 1)) {
++            return false;
++        }
++    }
++    return true;
++}
++
++static bool nm_v2_argbuf_add_value(NMV2ArgBufBuildState &st, MTLDataType dt, id typeObj,
++                                   uint64_t offset, uint32_t argumentIndex, bool hasArgumentIndex,
++                                   int depth) {
++    if (depth > 16) return false;
++    if (dt == MTLDataTypeStruct) {
++        return nm_v2_argbuf_add_struct(st, (MTLStructType *)typeObj, offset, depth);
++    }
++    if (dt == MTLDataTypeArray) {
++        MTLArrayType *arr = (MTLArrayType *)typeObj;
++        if (!arr || arr.arrayLength > 4096) return false;
++        id elemObj = nil;
++        if (arr.elementType == MTLDataTypeStruct) elemObj = arr.elementStructType;
++        else if (arr.elementType == MTLDataTypeArray) elemObj = arr.elementArrayType;
++        else if (arr.elementType == MTLDataTypePointer) elemObj = arr.elementPointerType;
++        else if (arr.elementType == MTLDataTypeTexture) elemObj = arr.elementTextureReferenceType;
++        const uint64_t stride = arr.stride;
++        const uint32_t idxStride = (arr.argumentIndexStride <= UINT32_MAX) ? (uint32_t)arr.argumentIndexStride : 0u;
++        for (NSUInteger k = 0; k < arr.arrayLength; ++k) {
++            if (k > 0 && stride > (UINT64_MAX - offset) / k) return false;
++            const uint64_t elemOffset = offset + (uint64_t)k * stride;
++            const uint64_t idx64 = (uint64_t)argumentIndex + (uint64_t)k * idxStride;
++            const bool elemHasIndex = hasArgumentIndex && idx64 <= UINT32_MAX;
++            if (!nm_v2_argbuf_add_value(st, arr.elementType, elemObj, elemOffset,
++                                        elemHasIndex ? (uint32_t)idx64 : UINT32_MAX, elemHasIndex, depth + 1)) {
++                return false;
++            }
++        }
++        return true;
++    }
++    uint64_t size = 0, align = 1;
++    uint32_t kind = kNMV2ArgBufConstant;
++    if (!nm_v2_argdesc_type_size_align(dt, size, align, kind)) {
++        return dt == MTLDataTypeNone;
++    }
++    if (align > st.max_align) st.max_align = align;
++    if (hasArgumentIndex && argumentIndex != UINT32_MAX) {
++        if (!nm_v2_argbuf_add_slot(st, argumentIndex, kind, offset, size)) return false;
++    }
++    if (offset > UINT64_MAX - size) return false;
++    const uint64_t end = offset + size;
++    if (end > st.max_end) st.max_end = end;
++    return true;
++}
++
+ struct NMV2StructArgBufBuilder {
+     std::shared_ptr<NMV2ArgBufTable> table;
+     std::unordered_set<const void *> activeStructs;
+@@ -17644,6 +17745,28 @@ + (instancetype)_encoderWithDevice:(id<MTLDevice>)device
+     return [self _encoderWithDevice:device table:std::move(table) layoutIndex:0u];
+ }
+ 
+++ (instancetype)_encoderWithDevice:(id<MTLDevice>)device
++                     bufferBinding:(id<MTLBufferBinding>)binding {
++    if (!device || !binding) return nil;
++    auto table = std::make_shared<NMV2ArgBufTable>();
++    NMV2ArgBufBuildState st{table, 0ULL, 1ULL};
++    MTLStructType *root = binding.bufferStructType;
++    if (!root) {
++        MTLPointerType *pt = binding.bufferPointerType;
++        if (pt && pt.elementIsArgumentBuffer) root = pt.elementStructType;
++    }
++    if (!root || !nm_v2_argbuf_add_struct(st, root, 0ULL, 0)) return nil;
++    uint64_t encLen = (uint64_t)binding.bufferDataSize;
++    if (encLen < st.max_end) encLen = st.max_end;
++    uint64_t align = (uint64_t)binding.bufferAlignment;
++    if (align == 0ULL) align = st.max_align ? st.max_align : 1ULL;
++    if (encLen > UINT32_MAX || align > UINT32_MAX || align == 0ULL) return nil;
++    table->layouts.push_back(NMV2ArgBufLayoutEntry{
++        (uint32_t)encLen, (uint32_t)align, 0u, (uint32_t)table->slots.size(),
++    });
++    return [self _encoderWithDevice:device table:std::move(table) layoutIndex:0u];
++}
++
+ - (id<MTLDevice>)device { return _device; }
+ - (NSUInteger)encodedLength { return _encodedLength; }
+ - (NSUInteger)alignment { return _alignment; }
+@@ -37172,13 +37295,8 @@ - (BOOL)supportsRayTracingCurves { return NO; }
+     return [NMV2ArgumentEncoder _encoderWithDevice:(id<MTLDevice>)self descriptors:arguments];
+ }
+ - (id<MTLArgumentEncoder>)newArgumentEncoderWithBufferBinding:(id<MTLBufferBinding>)bufferBinding {
+-    if (!bufferBinding) return nil;
+-    MTLStructType *st = [bufferBinding bufferStructType];
+-    if (!st) return nil;
+     return [NMV2ArgumentEncoder _encoderWithDevice:(id<MTLDevice>)self
+-                                        structType:st
+-                                          sizeHint:[bufferBinding bufferDataSize]
+-                                         alignHint:[bufferBinding bufferAlignment]];
++                                     bufferBinding:bufferBinding];
+ }
+ - (id<MTLArgumentEncoder>)newIndirectArgumentEncoderWithLayout:(id)layout {
+     if (![layout isKindOfClass:[NMV2IndirectArgumentBufferLayout class]]) return nil;

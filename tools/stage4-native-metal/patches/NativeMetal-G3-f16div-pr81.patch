@@ -1,0 +1,63 @@
+diff --git a/cpp/air-to-nir/src/air_to_nir_cabi.cpp b/cpp/air-to-nir/src/air_to_nir_cabi.cpp
+index 609b40d..1081d2f 100644
+--- a/cpp/air-to-nir/src/air_to_nir_cabi.cpp
++++ b/cpp/air-to-nir/src/air_to_nir_cabi.cpp
+@@ -19,7 +19,7 @@
+ 
+ namespace {
+ 
+-constexpr const char *kRevision = "air-to-nir-v59-x1e-ro-tex-unroll4-t2-fp32div+mesa-85fda3b36405bcaea8bffc64aa4f2651dc90770d+loopfmad1";
++constexpr const char *kRevision = "air-to-nir-v59-x1e-ro-tex-unroll4-t2-fp32div+mesa-85fda3b36405bcaea8bffc64aa4f2651dc90770d+loopfmad1+amp1+f16div1";
+ 
+ char *dup_string(const std::string &s, size_t *out_len = nullptr) {
+     if (s.empty()) {
+diff --git a/cpp/air-to-nir/src/ir3_pipeline.cpp b/cpp/air-to-nir/src/ir3_pipeline.cpp
+index e423904..c7c0df5 100644
+--- a/cpp/air-to-nir/src/ir3_pipeline.cpp
++++ b/cpp/air-to-nir/src/ir3_pipeline.cpp
+@@ -2,6 +2,7 @@
+ #include "air_to_nir_internal.hpp"
+ #include "air_to_nir/mtlb_parser.hpp"
+ #include "compiler/nir/nir_control_flow.h"
++#include "util/half_float.h"
+ #include "util/hash_table.h"
+ 
+ #include <cstdio>
+@@ -2851,7 +2852,9 @@ bool opt_sink_loop_sfu_into_if(nir_shader *nir) {
+     return any_progress;
+ }
+ 
+-bool run_frontend_nir_passes(nir_shader *nir, std::string &budget_err) {
++bool widen_fp16_div_for_ftz(nir_shader *nir);
++
++bool run_frontend_nir_passes(nir_shader *nir, struct ir3_compiler *compiler, std::string &budget_err) {
+     promote_readonly_ssbo_can_reorder(nir, false);
+     mark_readonly_global_loads(nir);
+     nir_lower_global_vars_to_local(nir);
+@@ -3022,6 +3025,9 @@ bool run_frontend_nir_passes(nir_shader *nir, std::string &budget_err) {
+     // ranges and skip cold-branch loads before SSBO sub-16 lowering and ir3_finalize_nir.
+     nir_opt_sink(nir, static_cast<nir_move_options>(
+                           nir_move_const_undef | nir_move_copies | nir_move_load_ubo));
++    if (compiler && compiler->gen < 8u) {
++        widen_fp16_div_for_ftz(nir);
++    }
+ 
+     const uint64_t pre_limit = ir3_spill_matrix_limit_for_stage(
+         nir->info.stage == MESA_SHADER_COMPUTE, false);
+@@ -3682,7 +3688,7 @@ LoweringResult compile_air_entry_to_ir3(void *mesa_ir3_compiler,
+     nir_validate_shader(nir, "air-to-nir raw");
+ #endif
+     std::string budget_err;
+-    if (!run_frontend_nir_passes(nir, budget_err)) {
++    if (!run_frontend_nir_passes(nir, compiler, budget_err)) {
+         ralloc_free(nir);
+         res.status = NM_AIR_ERR_IR3_COMPILE_FAILED;
+         res.error_detail = std::move(budget_err);
+@@ -3691,7 +3697,6 @@ LoweringResult compile_air_entry_to_ir3(void *mesa_ir3_compiler,
+     narrow_readonly_buffer_bindings(nir, res.meta);
+     promote_const_offset_ro_ssbo_to_ubo(nir, res.meta);
+     lower_ssbo_sub16_and_unaligned(nir);
+-    if (compiler->gen < 8u) widen_fp16_div_for_ftz(nir);
+     NmAirReflection ubo_div_refl{};
+     apply_and_reflect_ubo_div_specs(nir, opts, ubo_div_refl);
+ #ifndef NDEBUG
