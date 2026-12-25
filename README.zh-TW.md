@@ -16,6 +16,7 @@
 <p align="center">
   <a href="https://apple.sqlsec.com/">官網</a> ·
   <a href="docs/zh-TW/install.md">安裝教學</a> ·
+  <a href="docs/zh-TW/yoga-daily.md">Yoga 日用版指南</a> ·
   <a href="docs/zh-TW/benchmarks.md">跑分與最佳化</a> ·
   <a href="docs/zh-TW/architecture.md">運作原理</a> ·
   <a href="docs/zh-TW/bringup-pitfalls.md">踩坑記錄</a> ·

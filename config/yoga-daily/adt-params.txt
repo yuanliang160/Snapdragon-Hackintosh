@@ -1,0 +1,9 @@
+# Yoga Slim 7 14Q8X9 (83ED, X1P-64-100, 10 cores, 16 GB) ADT parameters
+# Generate your own config/machine.env first; never reuse another machine's identity or disk IDs.
+X1E_ADT_GAMUT=sRGB
+X1E_SOC=x1p-64-100-16g
+X1E_MACHINE_ENV=config/machine.env
+# build-kc-x1e.sh invokes build_x1e_adt.py with:
+#   --for-kc --no-ramdisk --window-gib 8 --lp-sip0 0x802 --identity Mac17,9 \
+#   --soc x1p-64-100-16g --display-gamut sRGB --addon
+# Restore the previous ADT from your own backup; do not edit a live ESP without a verified backup.

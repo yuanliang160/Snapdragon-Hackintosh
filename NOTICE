@@ -7,13 +7,16 @@ file's header or in the upstream project, for example:
 - patches/xnu-x1e/*: patches to Apple XNU (APSL-2.0)
 - tools/stage1-kc/native-input/: based on Snapintosh SnapI2CHID (MIT, see its LICENSE)
 - files adapted from xnulinux / UniXNU (BSD-2-Clause-Patent, APSL-2.0, MIT)
-- tools/stage4-native-metal/: patches to UniXNU NativeMetal (MIT, NativeMetal-x1e-v59.patch
-  against f884d7e) and Mesa (MIT, mesa-85fda3b-x1e-ir3.patch;
-  mesa-85fda3b-loop-fmad.patch by GuangYiDing, from UniXNU cd5d1f5d)
+- tools/stage4-native-metal/: patches to UniXNU NativeMetal (f884d7e; see
+  LICENSE.NativeMetal, BSD-2-Clause-Patent) and Mesa (MIT:
+  mesa-85fda3b-x1e-ir3.patch; mesa-85fda3b-loop-fmad.patch by GuangYiDing,
+  from UniXNU cd5d1f5d). NativeMetal-G1 builds on Snapdragon-Hackintosh #56,
+  G2a/G2b/G2c adapt #106, and G3 ports UniXNU/NativeMetal #81
 - patches/drivers/Ath12kWifi-*: patches to UniXNU Ath12kWifi (GPL-2.0;
-  Ath12kWifi-x1e-overlay.patch against 61c3fac), built as a separate component
-  under its own license; tools/stage5-wifi/prepare-ath12k.sh fetches upstream
-  and applies them
+  Ath12kWifi-x1e-overlay.patch against 61c3fac; recovery-guard and open-roam
+  apply after the overlay), built as a separate component under its own
+  license; tools/stage5-wifi/prepare-ath12k.sh fetches upstream and applies
+  the overlay and recovery guard, and build-supplicant-macos.sh applies
+  open-roam
 
 No Apple, Qualcomm or Lenovo binaries are included or licensed here.
-
