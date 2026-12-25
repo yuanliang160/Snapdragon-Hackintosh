@@ -1168,7 +1168,7 @@ fi
 # framebuffer and aborts in a loop. Unset or empty keeps the gamut of the identity profile (Rec2020 on 27.3).
 ADT_GAMUT=()
 [ -z "${X1E_ADT_GAMUT:-}" ] || ADT_GAMUT=(--display-gamut "$X1E_ADT_GAMUT")
-python3 "$ROOT/tools/stage1-kernel/build_x1e_adt.py" --for-kc --no-ramdisk --window-gib 8 --lp-sip0 0x802 --identity "${X1E_ADT_IDENTITY:-Mac17,11}" "${ADT_SOC[@]}" "${ADT_GAMUT[@]}" "${ADT_ADDON[@]}" --output "$OUT_EFI/kc-x1e${KCONF_SUFFIX}.macho.adt"
+python3 "$ROOT/tools/stage1-kernel/build_x1e_adt.py" --for-kc --no-ramdisk --window-gib 8 --lp-sip0 0x802 --identity "${X1E_ADT_IDENTITY:-Mac17,9}" "${ADT_SOC[@]}" "${ADT_GAMUT[@]}" "${ADT_ADDON[@]}" --output "$OUT_EFI/kc-x1e${KCONF_SUFFIX}.macho.adt"
 llvm-nm -n --defined-only "$KC_KERNEL" > "$WORK/kc-x1e${KCONF_SUFFIX}.nm"
 if [[ "$DARWIN_VERSION" == 27.3.0 ]]; then
   verify_args=(--apple-kc "$KC27_BIN")
