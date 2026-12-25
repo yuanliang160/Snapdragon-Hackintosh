@@ -7,6 +7,7 @@ com.apple.security.quarantine
 com.apple.AppleSystemPolicy
 com.apple.kec.pthread
 com.apple.filesystems.apfs
+com.apple.filesystems.cd9660
 com.apple.AppleFSCompression.AppleFSCompressionTypeZlib
 com.apple.AppleFSCompression.AppleFSCompressionTypeDataless
 com.apple.iokit.IOHIDFamily
